@@ -21,7 +21,7 @@ const parts = (t: string) => t.split(/(\[\[.*?\]\])/).filter(Boolean).map((x) =>
 </section>
 
 <section id="story" class="story">
-  <div class="map"><canvas id="globe" role="img" aria-label="A globe of printed dots, with a line running from Chennai to Sankt Augustin"></canvas><p class="cap">Chennai to Sankt Augustin. The line moves as you read.</p></div>
+  <div class="map"><canvas id="globe" role="img" aria-label="A globe of printed dots, with a line running from Chennai to Germany"></canvas><p class="cap">Chennai to Germany. The line moves as you read.</p></div>
   <div class="text">
     <p class="hint">Tap the underlined words to open a note.</p>
     {d.story.map((c: any) => <article><h2>{c.place}</h2>{c.text.map((t: string) => <p>{parts(t).map((x: any) => Array.isArray(x) ? <Fragment><span class="ref" role="button" tabindex="0" aria-expanded="false">{x[0]}</span><span class="note" hidden> ({x[1].replace(/\.$/, '')})</span></Fragment> : x)}</p>)}</article>)}
@@ -53,7 +53,7 @@ const parts = (t: string) => t.split(/(\[\[.*?\]\])/).filter(Boolean).map((x) =>
   document.querySelectorAll<HTMLElement>('.text .ref').forEach((b) => { b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); } }); b.addEventListener('click', () => {
     const n = b.nextElementSibling as HTMLElement; n.hidden = !n.hidden; b.setAttribute('aria-expanded', String(!n.hidden)); paint();
   }); });
-  // printed-dot globe that turns from Chennai to Sankt Augustin while you scroll
+  // printed-dot globe that turns from Chennai to Germany while you scroll
   const R = Math.PI / 180, cv = document.querySelector<HTMLCanvasElement>('#globe')!, g = cv.getContext('2d')!;
   const pts: number[][] = [];
   for (const [la, n, runs] of JSON.parse(document.querySelector('#land')!.textContent!)) { let i = 0, on = false; for (const r of runs) { if (on) for (let k = i; k < i + r; k++) pts.push(vec(la, -180 + 360 * (k + .5) / n)); i += r; on = !on; } }
@@ -74,7 +74,7 @@ const parts = (t: string) => t.split(/(\[\[.*?\]\])/).filter(Boolean).map((x) =>
     g.lineWidth = 7; g.strokeStyle = '#000'; route(t); g.lineWidth = 2.5; g.strokeStyle = '#fff'; const e = route(t);
     g.beginPath(); g.arc(e[0], e[1], 6, 0, 7); g.fill();
     g.font = "400 " + Math.max(20, rad * .075) + "px 'Instrument Serif', serif"; g.lineJoin = 'round';
-    label('Chennai', P(A), 14, 26); if (t > .93) label('Sankt Augustin', P(B), 14, -14); else { const q = P(B); g.lineWidth = 2; g.fillStyle = '#000'; g.beginPath(); g.arc(q[0], q[1], 5, 0, 7); g.fill(); g.stroke(); }
+    label('Chennai', P(A), 14, 26); if (t > .93) label('Germany', P(B), 14, -14); else { const q = P(B); g.lineWidth = 2; g.fillStyle = '#000'; g.beginPath(); g.arc(q[0], q[1], 5, 0, 7); g.fill(); g.stroke(); }
     function route(t: number) { g.beginPath(); let p = P(A); g.moveTo(p[0], p[1]); for (let i = 1; i <= 60; i++) { p = P(mid(t * i / 60)); g.lineTo(p[0], p[1]); } g.stroke(); return p; }
     function label(s: string, p: number[], x: number, y: number) { const tw = g.measureText(s).width, fs = parseFloat(g.font); if (p[0] + x + tw > W - 10) x = Math.min(-x - tw, W - 10 - tw - p[0]); g.fillStyle = '#000'; g.fillRect(p[0] + x - 5, p[1] + y - fs * .78, tw + 10, fs * 1.02); g.fillStyle = '#fff'; g.fillText(s, p[0] + x, p[1] + y); g.beginPath(); g.arc(p[0], p[1], 5, 0, 7); g.fill(); g.strokeStyle = '#fff'; }
   }
