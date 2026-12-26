@@ -210,6 +210,7 @@
         - title: Let’s Stay Together
           by: Al Green
     - name: songs
+      rows: true
       items:
         - title: Portions of Foxes
         - title: How to Save a Life

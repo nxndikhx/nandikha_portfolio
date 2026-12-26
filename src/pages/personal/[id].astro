@@ -34,7 +34,7 @@ const tilt = [-3, 2, -1.5, 2.5, -2, 1.5];
     : !v?.length ? <dd class="none">to come</dd>
     : v[0].text ? <dd class="notes">{v.map((x: any) => <p>{x.name && <b>{x.name}</b>}{x.text}</p>)}</dd>
     : <dd><ul>{v.map((x: string) => <li>{x}</li>)}</ul></dd>}</div>)}</dl>
-  {h.lists?.map((l: any) => <section class:list={['fav', { wall: !l.items[0].by, long: l.items.length > 40 }]} id={slug(l.name)}>
+  {h.lists?.map((l: any) => <section class:list={['fav', { wall: !l.items[0].by && !l.rows, long: l.items.length > 40 }]} id={slug(l.name)}>
     <h2 class="brat" style={`--l:${l.name.length}`}>{l.name}</h2>
     <ul>{l.items.map((x: any) => <li>{x.title}{x.by && <span>{x.by}</span>}</li>)}</ul>
   </section>)}
