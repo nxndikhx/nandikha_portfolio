@@ -1,0 +1,31 @@
+---
+// A clean printable CV, made from the same text file as the Professional page.
+// To make a new PDF: open /cv/, print, and save it as public/nandikha-tharanikumar-cv.pdf
+import fs from 'node:fs';
+import { load } from 'js-yaml';
+const d: any = load(fs.readFileSync('src/content/professional.yaml', 'utf8'));
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="robots" content="noindex" /><title>Nandikha Tharanikumar, CV</title></head>
+<body>
+<header><h1>Nandikha Tharanikumar</h1><p>Sankt Augustin, Germany<br /><a href="mailto:nandikhat@gmail.com">nandikhat@gmail.com</a><br /><a href="https://www.linkedin.com/in/nandikha-tharani-kumar-609503283/">LinkedIn</a>, <a href="https://github.com/nxndikhx">GitHub</a></p></header>
+<p class="lead">{d.intro}</p>
+<section><h2>Work</h2><div>{d.work.map((w: any) => <article><h3>{w.role}</h3><p class="m">{w.place}<span>{w.dates}</span></p><ul>{w.points.map((t: string) => <li>{t}</li>)}</ul></article>)}</div></section>
+<section><h2>Projects</h2><div>{d.projects.map((p: any) => <article><h3>{p.title}</h3><p class="m">{p.tag}<span>{p.dates}</span></p><ul>{p.points.map((t: string) => <li>{t}</li>)}{p.results && <li>Results: {p.results.map(([a, b]: string[]) => `${a} ${b}`).join(', ')}.</li>}</ul>{p.link && <p><a href={p.link[1]}>{p.link[0]}</a></p>}</article>)}</div></section>
+<section><h2>Education</h2><div>{d.education.map(([when, what, where, grade]: string[]) => <article class="e"><h3>{what}</h3><p class="m">{where}{grade && `, ${grade}`}<span>{when}</span></p></article>)}</div></section>
+<section><h2>Publication</h2><div><article><h3><a href={d.publication.url}>{d.publication.title}</a></h3><p>{d.publication.authors} {d.publication.where}.</p></article></div></section>
+<section><h2>Leadership</h2><div>{d.leadership.map((l: any) => <article><h3>{l.org}</h3>{l.roles.map(([r, t]: string[]) => <p class="m">{r}<span>{t}</span></p>)}<p>{l.text}</p></article>)}</div></section>
+<section><h2>Skills</h2><div>{d.skills.map((g: any) => <p class="s"><b>{g.group}</b> {g.items.map(([n, u]: string[]) => (g.group === 'Spoken' ? `${n} (${u === 'Mother tongue' ? 'mother tongue' : u})` : n)).join(', ')}</p>)}</div></section>
+</body></html>
+<style is:global>
+  @font-face { font-family: 'Instrument Serif'; src: url('../fonts/instrument-serif-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter Tight'; src: url('../fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+  @font-face { font-family: 'Inter Tight'; src: url('../fonts/inter-tight-latin-600-normal.woff2') format('woff2'); font-weight: 600; }
+  @page { size: A4; margin: 15mm 16mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; } body { font: 400 9.6pt/1.42 'Inter Tight', sans-serif; color: #1d1718; background: #fff; max-width: 178mm; margin: 0 auto; }
+  @media screen { body { padding: 32px 16px; } } a { color: inherit; text-underline-offset: 2px; }
+  header { display: flex; justify-content: space-between; align-items: end; gap: 20px; } h1 { font: 400 35pt/.92 'Instrument Serif', serif; letter-spacing: -.02em; max-width: 9em; } header p { text-align: right; }
+  .lead { font: 400 14pt/1.22 'Instrument Serif', serif; margin: 7mm 0 6mm; max-width: 132mm; }
+  section { display: grid; grid-template-columns: 33mm 1fr; border-top: .6pt solid; padding: 3mm 0 2mm; } h2 { font: 400 15pt/1.1 'Instrument Serif', serif; break-after: avoid; }
+  article { break-inside: avoid; margin-bottom: 3.6mm; } .e { margin-bottom: 1.8mm; } h3 { font-size: 10pt; font-weight: 600; line-height: 1.28; } .m { display: flex; justify-content: space-between; gap: 12px; } ul { padding-left: 4mm; margin-top: .6mm; } .s { margin-bottom: 1.2mm; } b { font-weight: 600; margin-right: 2mm; }
+</style>

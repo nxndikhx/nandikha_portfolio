@@ -1,0 +1,31 @@
+ADDING TO THOUGHT DAUGHTER
+
+1. Copy any file in this folder and give it the next number, for example 09-note.md.
+   The number at the start of the file name is the entry number.
+2. Fill in the top part:
+     title    what it is called
+     kind     essay, entry, edition, note, question, fragment or experiment
+     strand   philosophy, journal or creative
+     state    your own words: finished, unfinished, still thinking...
+     date     for example "3 January 2027", or "" for none
+3. Write underneath. Leave an empty line between paragraphs.
+   *one star each side* makes italics.
+
+CHANGED YOUR MIND?
+Leave the old entry exactly as it is. Write a new one, then add one line to the
+top of the old one with the number of the new one:
+     changed: 9
+Both entries then link to each other.
+
+EDITIONS
+An edition gathers other entries by their numbers:
+     gathers: [1, 3, 4]
+
+VISUAL EXPERIMENTS
+Put the picture in public/photos/ and add:
+     picture: my-picture.jpg
+     alt: "what the picture shows"
+
+HIDING AN ENTRY
+Add this line at the top of its file. Delete the line to show it:
+     hidden: true

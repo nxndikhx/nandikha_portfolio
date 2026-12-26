@@ -1,0 +1,14 @@
+Each piece of writing is one .md file in this folder.
+
+1. Copy one of the files and give it a short name, for example my-essay.md. The name becomes its web address.
+2. At the top, fill in:
+   title:        the title
+   subtitle:     an optional second line under the title
+   kind:         perspectives, essays or creative writing (this chooses the page style)
+   topic:        only for perspectives: feminism, social commentary, technology, or a new one
+   date:         for example "March 2027", or "" to leave it out
+   order:        a number; lower numbers come first
+   placeholder:  delete this line once the real text is in
+3. Write or paste the text below the second --- line, with an empty line between paragraphs.
+
+The reading time and the page count work themselves out.

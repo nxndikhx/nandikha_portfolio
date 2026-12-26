@@ -1,0 +1,70 @@
+---
+import Share from '../../components/Share.astro';
+import '../../styles.writing.css';
+import { pieces, bars } from '../../writing';
+export function getStaticPaths() { return pieces.map((p, i) => ({ params: { slug: p.slug }, props: { p, i } })); }
+const { p, i } = Astro.props as any;
+const base = import.meta.env.BASE_URL;
+const one: any = { essays: 'essay', perspectives: 'piece', 'creative writing': 'piece' };
+const poem = p.slug === 'poem';
+const paras = p.kind === 'essays' ? [64, 88, 52, 97, 71, 84, 60, 92, 76] : p.kind === 'perspectives' ? [38, 56, 47, 62, 50, 58] : poem ? [9, 12, 9, 12, 6] : [30, 44, 26, 52, 38];
+const { Content } = p;
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>{p.title} | Nandikha Tharanikumar</title><Share title={`${p.title}, by Nandikha Tharanikumar`} /></head>
+<body class:list={[p.kind.replace(/ /g, '-'), { verse: p.verse }]}>
+<div class="top"><a href={`${base}writing/`}>Back to Writing</a><a href={base}>Back to the hill</a></div>
+<main>
+  <header>
+    <h1 class:list={{ cut: p.kind === 'perspectives' }} style={`--len:${p.longest}`}>{p.kind === 'perspectives' ? p.title.split(' ').map((w: string) => <Fragment><span>{w}</span>{' '}</Fragment>) : p.title}</h1>
+    {p.subtitle && <p class="subt">{p.subtitle}</p>}
+    <p class="by"><span class="stamp">{p.topic || p.kind}</span><span>Nandikha Tharanikumar</span>{p.date && <span>{p.date}</span>}<span>{p.time}</span><button class="mark" data-save={p.slug} aria-pressed="false" aria-label="Bookmark this piece"><i></i><span>save</span></button></p>
+  </header>
+  <div class="book" data-slug={p.slug}><div class="leaf"><div class="win"><div class="flow">
+    {p.placeholder ? <Fragment><p>{p.subtitle ? 'The full text is on its way.' : `This ${one[p.kind]} hasn’t been written yet.`}</p>{paras.map((n: number, k: number) => <p aria-hidden="true">{bars(n, i * 31 + k).map((w, j) => <Fragment><s class="b" style={`width:${w}em`}></s>{poem && j % 3 === 2 && <br />}</Fragment>)}</p>)}</Fragment> : <Content />}
+  </div></div></div></div>
+  <div class="turn"><button data-d="-1">previous page</button><span aria-live="polite"></span><button data-d="1">next page</button></div>
+</main>
+<script>
+  import { saved, save, wire } from '../../bookmarks';
+  const book = document.querySelector<HTMLElement>('.book')!, leaf = book.querySelector<HTMLElement>('.leaf')!, flow = leaf.querySelector<HTMLElement>('.flow')!, slug = book.dataset.slug!;
+  const [prev, next] = document.querySelectorAll<HTMLButtonElement>('.turn button'), num = document.querySelector<HTMLElement>('.turn span')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let at = 0, total = 1, busy = false;
+  book.classList.add('paged');
+  const step = () => flow.clientWidth + parseFloat(getComputedStyle(flow).columnGap);
+  const place = (f: HTMLElement, n: number) => { f.style.transform = `translateX(${-n * step()}px)`; };
+  function measure() { total = Math.max(1, Math.ceil((flow.scrollWidth + parseFloat(getComputedStyle(flow).columnGap)) / step() - .04)); at = Math.min(at, total - 1); place(flow, at); label(); }
+  function label() { num.textContent = `page ${at + 1} of ${total}`; prev.disabled = at === 0; next.disabled = at === total - 1; document.querySelector<HTMLElement>('.turn')!.hidden = total < 2; }
+  function go(d: number) {
+    const to = at + d; if (busy || to < 0 || to >= total) return;
+    const s = saved(); if (slug in s) { s[slug] = to; save(s); }
+    if (calm) { at = to; place(flow, at); return label(); }
+    busy = true; const sheet = leaf.cloneNode(true) as HTMLElement; sheet.classList.add('sheet', d > 0 ? 'out' : 'in'); sheet.setAttribute('aria-hidden', 'true'); place(sheet.querySelector('.flow')!, d > 0 ? at : to);
+    book.append(sheet); if (d > 0) place(flow, to); at = to; label();
+    const end = () => { if (!busy) return; place(flow, at); sheet.remove(); busy = false; }; sheet.addEventListener('animationend', end); setTimeout(end, 900);
+  }
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+  let sx = 0; leaf.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true }); leaf.addEventListener('touchend', (e) => { const m = e.changedTouches[0].clientX - sx; if (Math.abs(m) > 50) go(m < 0 ? 1 : -1); }, { passive: true });
+  wire(() => {}, () => at); at = saved()[slug] || 0; document.fonts.ready.then(measure); addEventListener('resize', measure);
+</script>
+</body></html>
+<style is:global>
+  main { padding: 2vw var(--m) 90px; } h1 { font-weight: 400; } .by { display: flex; flex-wrap: wrap; gap: 10px 30px; align-items: center; margin: 26px 0 34px; } .by .stamp { margin-right: 6px; color: var(--pale); }
+  .subt { font-size: clamp(22px, 2.2vw, 34px); line-height: 1.25; max-width: 30em; margin-top: 22px; color: var(--pale); }
+  .leaf { background: var(--sheet); color: var(--inkc); padding: clamp(22px, 3.2vw, 54px); } .flow p { orphans: 2; widows: 2; } .flow p + p { margin-top: var(--gap, 0); } .leaf .b { height: .66em; vertical-align: 0; opacity: .82; }
+  .book { position: relative; perspective: 2400px; } .paged .leaf { height: max(440px, calc(100svh - 110px)); overflow: hidden; } .paged .win { height: 100%; overflow: hidden; } .paged .flow { height: 100%; columns: var(--cols); column-gap: var(--cg); column-fill: auto; }
+  .sheet { position: absolute; inset: 0; transform-origin: left center; backface-visibility: hidden; z-index: 3; } .out { animation: out .75s cubic-bezier(.45, .05, .55, .95) forwards; } .in { animation: out .75s cubic-bezier(.45, .05, .55, .95) reverse forwards; } @keyframes out { from { transform: none; filter: brightness(1); box-shadow: none; } to { transform: rotateY(-92deg) skewY(-3deg); filter: brightness(.35); box-shadow: 60px 0 80px #000; } }
+  .turn { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; } .turn button { padding: 9px 0 3px; border-bottom: 1px solid; line-height: 1.2; } .turn button:hover:not(:disabled) { color: var(--pale); } .turn button:disabled { opacity: .35; cursor: default; border-color: transparent; } [hidden] { display: none !important; }
+  /* essays: newspaper */
+  .essays { --sheet: #cfc4ee; --inkc: #17102a; --cols: 3; --cg: 3vw; } .essays h1 { font: 700 clamp(48px, 10.6vw, 184px)/.86 var(--news); letter-spacing: -.045em; color: var(--pale); -webkit-mask: url('../../img/writing/worn.webp'); mask: url('../../img/writing/worn.webp'); padding: .04em 0 .12em; } .essays .flow { font: 400 19px/1.5 var(--news); column-rule: 1px solid; } .essays .flow p + p { text-indent: 1.4em; } .essays .flow p:first-child { font-size: 1.5em; line-height: 1.2; font-style: italic; margin-bottom: .7em; }
+  /* perspectives: cut and paste */
+  .perspectives { --sheet: #241b3b; --inkc: #e2d9ff; --cols: 2; --cg: 6vw; --gap: 1.1em; } .perspectives h1 { font-size: clamp(30px, 10vw, 180px); } .perspectives .flow { font: 400 clamp(20px, 1.7vw, 26px)/1.5 var(--news); } .perspectives .flow p:first-child { font: 400 1.7em/1.05 'Archivo Black', sans-serif; letter-spacing: -.045em; } .perspectives .leaf { clip-path: polygon(0 .8%, 40% 0, 100% 1%, 99.5% 50%, 100% 99%, 55% 100%, 0 99.2%, .5% 48%); }
+  .flow h2 { break-after: avoid; break-inside: avoid; margin: 1.5em 0 .6em; } .flow h2:first-child { margin-top: 0; } .perspectives .flow h2 { font: 400 1.5em/1.05 'Archivo Black', sans-serif; letter-spacing: -.045em; } .essays .flow h2 { font: 700 1.5em/1.1 var(--news); }
+  /* creative writing: one typewritten sheet */
+  .creative-writing { --sheet: var(--night); --inkc: var(--violet); --cols: 1; --cg: 6vw; --gap: 1.7em; } .creative-writing main { max-width: 860px; margin: 0 auto; } .creative-writing h1 { font: 400 clamp(34px, 4.4vw, 64px)/1.15 var(--type); color: var(--pale); } .creative-writing .leaf { border: 1px solid var(--violet); padding: clamp(28px, 7vw, 100px); } .creative-writing .flow { font: 400 20px/1.9 var(--type); }
+  .verse .flow p { break-inside: avoid; }
+  @media (max-width: 760px) { .verse .flow { font-size: 17px; } }
+  @media (max-width: 760px) { body[class] { --cols: 1; --cg: 40px; } .paged .leaf { height: calc(100svh - 120px); } .essays h1 { font-size: 17vw; } .perspectives h1 { font-size: min(17vw, calc(86vw / (var(--len) * .68 + .5))); } }
+</style>

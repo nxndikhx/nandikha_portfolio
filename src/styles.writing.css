@@ -1,0 +1,20 @@
+@font-face { font-family: 'Special Elite'; src: url('./fonts/special-elite-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('./fonts/instrument-serif-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Old Standard TT'; src: url('./fonts/old-standard-tt-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Old Standard TT'; src: url('./fonts/old-standard-tt-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Old Standard TT'; src: url('./fonts/old-standard-tt-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Archivo Black'; src: url('./fonts/archivo-black-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+:root { --night: #0f0b19; --violet: #a99bd6; --pale: #e2d9ff; --type: 'Special Elite', monospace; --news: 'Old Standard TT', Georgia, serif; --m: clamp(18px, 3.4vw, 60px); color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--night); color: var(--violet); font: 400 18px/1.6 var(--type); overflow-x: clip; }
+body::after { content: ""; position: fixed; inset: 0; background: url('./img/writing/grain.webp'); pointer-events: none; z-index: 50; opacity: .38; }
+a { color: inherit; } ul { list-style: none; } button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; } canvas { display: block; }
+:focus-visible { outline: 3px solid var(--pale); outline-offset: 5px; }
+.top { display: flex; justify-content: space-between; gap: 20px; padding: 20px var(--m); } .top a { text-underline-offset: 5px; }
+s.b { display: inline-block; height: .92em; background: currentColor; text-decoration: none; vertical-align: -.1em; margin-right: .32em; max-width: 100%; }
+.stamp { display: inline-block; border: 3px solid; padding: 7px 12px 3px; line-height: 1.1; transform: rotate(-4deg); -webkit-mask: url('./img/writing/worn.webp'); mask: url('./img/writing/worn.webp'); }
+/* cut-out words */
+.cut { display: block; font-weight: 400; line-height: 1.16; } .cut span { display: inline-block; padding: .1em .22em .06em; margin: .02em -.02em; line-height: 1; } .cut span:nth-child(4n+1) { background: var(--pale); color: var(--night); font-family: 'Archivo Black'; letter-spacing: -.05em; transform: rotate(-2deg); clip-path: polygon(0 6%, 100% 0, 98% 95%, 2% 100%); } .cut span:nth-child(4n+2) { background: var(--violet); color: var(--night); font-family: var(--news); font-style: italic; transform: rotate(1.6deg) translateY(.06em); clip-path: polygon(2% 0, 98% 5%, 100% 100%, 0 94%); } .cut span:nth-child(4n+3) { background: #33284f; color: var(--pale); font-family: var(--type); transform: rotate(-1deg); clip-path: polygon(0 0, 99% 3%, 100% 96%, 1% 100%); } .cut span:nth-child(4n) { background: var(--pale); color: var(--night); font-family: 'Instrument Serif'; transform: rotate(2deg); clip-path: polygon(1% 4%, 100% 0, 98% 100%, 0 97%); }
+/* bookmark ribbon */
+.mark { display: inline-flex; align-items: center; gap: 9px; } .mark i { width: 15px; height: 23px; background: currentColor; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%, 0 0, 2px 2px, 2px calc(100% - 5px), 50% calc(74% - 3px), calc(100% - 2px) calc(100% - 5px), calc(100% - 2px) 2px, 2px 2px); } .mark[aria-pressed=true] i { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); } .mark span { border-bottom: 1px solid transparent; line-height: 1.2; } .mark:hover span { border-color: currentColor; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

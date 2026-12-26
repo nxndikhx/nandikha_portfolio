@@ -1,0 +1,977 @@
+# Your hobbies. Each one gets its own page.
+# Anything left empty ("") shows as "to come" on the site.
+# genre, type, favourites and references are lists: one "- " line for each.
+# specifications can have a name and a text, or only a text.
+# lists are the long favourites under the details (artists, albums, films...). "by" is optional.
+# To add a photo: put the file in public/photos/ and write its name after "file:", for example file: chennai-rain.jpg
+- id: photography
+  name: photography
+  line: what i point the camera at
+  kind: see
+  object: camera
+  about:
+    genre:
+      - Everyday life and candid moments
+      - Architecture and buildings
+      - Nature and landscapes
+      - Fashion and outfit photography
+      - Street photography
+      - Cinematic/editorial photography
+    type:
+      - Smartphone photography
+    specifications:
+      - name: Shooting
+        text: Mostly spontaneous, in the moment; sometimes plans shots around outfits, places or aesthetics.
+      - name: Editing
+        text: Basic adjustments such as brightness, contrast and cropping.
+    favourites:
+      - Everyday candid moments
+      - Architecture and buildings
+      - Street photography
+      - Nature and little details
+      - Cinematic compositions
+      - Outfit and editorial photography
+    references:
+      - A visual diary of everyday life
+      - Places visited and experienced
+      - Fashion, outfits and personal style
+      - Nature and beautiful details
+      - Architecture, streets and surroundings
+      - A collection of moments not to forget
+  photos:
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+- id: music
+  name: music
+  line: what's in my headphones
+  kind: hear
+  object: player
+  about:
+    genre:
+      - Rock/Alternative Rock
+      - Indie/Alternative
+      - R&B/Contemporary R&B
+      - Pop
+      - Jazz
+      - Tamil
+      - Lo-fi/Ambient
+      - K-Jazz
+    type:
+      - Streaming
+      - Self-curated playlists
+      - Discovering music through friends and recommendations
+      - Music videos and visual performances
+    specifications:
+      - name: Listening
+        text: Almost constantly throughout the day.
+      - name: Influences
+        text: Mood, activity, season, weather, surroundings, aesthetics, atmosphere, nostalgia and memories.
+      - name: Organisation
+        text: Playlists based on moods, activities, eras or decades.
+    favourites: ''
+    references:
+      - Music is a constant companion in everyday life
+      - Helps me process emotions
+      - Connects me to memories and specific periods
+      - Helps me focus and be productive
+      - I associate songs with people or places
+      - A form of self-expression and identity
+      - I enjoy discovering unfamiliar sounds and artists
+      - I appreciate lyrics, storytelling and composition
+  photos:
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+  lists:
+    - name: artists and bands
+      items:
+        - title: The Smiths
+        - title: The Fray
+        - title: Olivia Rodrigo
+        - title: Gracie Abrams
+        - title: Jeff Buckley
+        - title: Deftones
+        - title: Radiohead
+        - title: Frank Ocean
+        - title: Sade
+        - title: Harris Jayaraj
+        - title: Wave to Earth
+        - title: Norah Jones
+        - title: Laufey
+        - title: Tate McRae
+        - title: Malcolm Todd
+        - title: Charli xcx
+        - title: Role Model
+        - title: Lee Hi
+        - title: Daniel Caesar
+        - title: Jeremy Zucker and Chelsea Cutler
+        - title: Steve Lacy
+        - title: The Weeknd
+        - title: Metro Boomin
+        - title: Kendrick Lamar
+        - title: Joji
+        - title: Chappell Roan
+        - title: Taylor Swift
+    - name: albums
+      items:
+        - title: You Seem pretty Sad for a girl so in love
+          by: Olivia Rodrigo
+        - title: Grace
+          by: Jeff Buckley
+        - title: Folklore
+          by: Taylor Swift
+        - title: Daughter from hell
+          by: Gracie Abrams
+        - title: Minor
+          by: Gracie Abrams
+        - title: Good Riddance
+          by: Gracie Abrams
+        - title: The Secret of Us
+          by: Gracie Abrams
+        - title: Sweet Boy
+          by: Malcolm Todd
+        - title: Everything I Know About Love
+          by: Laufey
+        - title: A Very Laufey Holiday
+          by: Laufey
+        - title: Music, Fashion, Film
+          by: Charli xcx
+        - title: Around the Fur
+          by: Deftones
+        - title: Blonde
+          by: Frank Ocean
+        - title: After Hours
+          by: The Weeknd
+        - title: 'Metro Boomin Presents Spider-Man: Across the Spider-Verse'
+          by: Metro Boomin
+        - title: Heroes & Villains
+          by: Metro Boomin
+        - title: Oh Yeah
+          by: Steve Lacy
+        - title: The Bends
+          by: Radiohead
+        - title: OK Computer
+          by: Radiohead
+        - title: Smithereens
+          by: Joji
+        - title: When the Pawn…
+          by: Fiona Apple
+        - title: Lux
+          by: Rosalía
+        - title: So Close to What???
+          by: Tate McRae
+        - title: 0.1 flaws and all
+          by: Wave to Earth
+        - title: Come Away with Me
+          by: Norah Jones
+        - title: 4 ONLY
+          by: Lee Hi
+        - title: Never Enough
+          by: Daniel Caesar
+        - title: Case Study 01
+          by: Daniel Caesar
+        - title: Freudian
+          by: Daniel Caesar
+        - title: Son of Spergy
+          by: Daniel Caesar
+        - title: Love Deluxe
+          by: Sade
+        - title: Let’s Stay Together
+          by: Al Green
+    - name: songs
+      items:
+        - title: Portions of Foxes
+        - title: How to Save a Life
+        - title: The A Team
+        - title: Into the Fire
+        - title: Somewhere Only We Know
+        - title: Breathe (2AM)
+        - title: Lover, You Should’ve Come Over
+        - title: Minibar
+        - title: Close to You
+        - title: i miss you, i’m sorry
+        - title: Back to the Old House
+        - title: Asleep
+        - title: the lakes
+        - title: Something, Somewhere, Someday
+        - title: This Is How You Fall in Love
+        - title: oh yeah?
+        - title: Pearls
+        - title: Kiss of Life
+        - title: Is It a Crime?
+        - title: Heaven or Las Vegas
+        - title: Somebody Already Broke My Heart
+        - title: How Can You Mend a Broken Heart
+- id: films
+  name: films
+  line: what i watch
+  kind: see
+  object: disc
+  about:
+    genre:
+      - Romance
+      - Romantic comedy
+      - Drama
+      - Coming-of-age
+      - Horror
+      - Psychological horror
+      - Science fiction
+      - Comedy
+      - Animation
+      - Slice of life
+      - Experimental/art house
+    type:
+      - Feature films
+      - TV series
+      - Limited series and miniseries
+      - Anime
+      - Animated films
+      - Independent and art-house films
+      - Foreign-language cinema
+      - YouTube video essays about films and cinema
+      - A mixture of everything
+    specifications:
+      - name: Where
+        text: Streaming platforms, laptop or computer, phone or tablet, television and cinemas.
+      - name: How
+        text: Alone and with others; binge-watching; rewatching favourites.
+      - name: Discovering
+        text: Friends; streaming recommendations; Letterboxd and IMDb; YouTube; social media; filmographies; festivals; independent cinema; spontaneous choices.
+    favourites: ''
+    references:
+      - Noticing cinematography and visual details
+      - Analysing plot, characters and themes
+  photos:
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+  lists:
+    - name: art that imitates life
+      items:
+        - title: Barbie
+          by: '2023'
+        - title: Spirited Away
+          by: '2001'
+        - title: Black Swan
+          by: '2010'
+        - title: Little Women
+          by: '2019'
+        - title: Blade Runner 2049
+          by: '2017'
+        - title: The Virgin Suicides
+          by: '1999'
+        - title: Priscilla
+          by: '2023'
+        - title: La La Land
+          by: '2016'
+        - title: Marie Antoinette
+          by: '2006'
+        - title: Call Me by Your Name
+          by: '2017'
+        - title: The Notebook
+          by: '2004'
+        - title: Pride & Prejudice
+          by: '2005'
+        - title: The Batman
+          by: '2022'
+        - title: The Secret World of Arrietty
+          by: '2010'
+        - title: Gone Girl
+          by: '2014'
+        - title: Ponyo
+          by: '2008'
+        - title: My Neighbor Totoro
+          by: '1988'
+        - title: Howl’s Moving Castle
+          by: '2004'
+        - title: Girl, Interrupted
+          by: '1999'
+        - title: Whisper of the Heart
+          by: '1995'
+        - title: From Up on Poppy Hill
+          by: '2011'
+        - title: Jeans
+          by: '1998'
+        - title: Last Night in Soho
+          by: '2021'
+        - title: Vaaranam Aayiram
+          by: '2008'
+        - title: The Queen’s Gambit
+          by: '2020'
+        - title: Ae Dil Hai Mushkil
+          by: '2016'
+        - title: 'To All the Boys: P.S. I Still Love You'
+          by: '2020'
+        - title: Vinnaithaandi Varuvaayaa
+          by: '2010'
+        - title: Lady Chatterley’s Lover
+          by: '2022'
+        - title: Vettaiyaadu Vilaiyaadu
+          by: '2006'
+        - title: The Wind Rises
+          by: '2013'
+        - title: Neethaane En Ponvasantham
+          by: '2012'
+        - title: Chekka Chivantha Vaanam
+          by: '2018'
+        - title: Achcham Yenbadhu Madamaiyada
+          by: '2016'
+        - title: Thani Oruvan
+          by: '2015'
+        - title: Sillunu Oru Kaadhal
+          by: '2006'
+        - title: Roja
+          by: '1992'
+        - title: Bangalore Naatkal
+          by: '2016'
+        - title: 'Ponniyin Selvan: Part II'
+          by: '2023'
+        - title: Unnale Unnale
+          by: '2007'
+        - title: Kadal
+          by: '2013'
+        - title: Dhaam Dhoom
+          by: '2008'
+        - title: Nayakan
+          by: '1987'
+        - title: Joker
+          by: '2019'
+        - title: Breakfast at Tiffany’s
+          by: '1961'
+        - title: Suicide Squad
+          by: '2016'
+        - title: The Conjuring
+          by: '2013'
+        - title: Normal People
+          by: '2020'
+        - title: The Addams Family
+          by: '1991'
+        - title: 'All Too Well: The Short Film'
+          by: '2021'
+        - title: The Haunting of Bly Manor
+          by: '2020'
+        - title: One Day
+          by: '2024'
+        - title: Mahanati
+          by: '2018'
+        - title: Sabrina
+          by: '1954'
+        - title: Notting Hill
+          by: '1999'
+        - title: How to Lose a Guy in 10 Days
+          by: '2003'
+        - title: Pitch Perfect
+          by: '2012'
+        - title: Legally Blonde
+          by: '2001'
+        - title: Grave of the Fireflies
+          by: '1988'
+        - title: When Marnie Was There
+          by: '2014'
+        - title: (500) Days of Summer
+          by: '2009'
+        - title: The Menu
+          by: '2022'
+        - title: Lost in Translation
+          by: '2003'
+        - title: Scarface
+          by: '1983'
+        - title: Mona Lisa Smile
+          by: '2003'
+        - title: Forrest Gump
+          by: '1994'
+        - title: American Psycho
+          by: '2000'
+        - title: Pearl
+          by: '2022'
+        - title: Arjun Reddy
+          by: '2017'
+        - title: Oppenheimer
+          by: '2023'
+        - title: The Devil Wears Prada
+          by: '2006'
+        - title: Wicked
+          by: '2024'
+        - title: Lady Bird
+          by: '2017'
+        - title: 'Queen Charlotte: A Bridgerton Story'
+          by: '2023'
+        - title: The Parent Trap
+          by: '1998'
+        - title: Kiki’s Delivery Service
+          by: '1989'
+        - title: Dead Poets Society
+          by: '1989'
+        - title: Frankenstein
+          by: '2025'
+        - title: When Harry Met Sally…
+          by: '1989'
+        - title: Sleepless in Seattle
+          by: '1993'
+        - title: Julie & Julia
+          by: '2009'
+        - title: NANA
+          by: '2006'
+        - title: The Princess Diaries
+          by: '2001'
+        - title: Daisy Jones & The Six
+          by: '2023'
+        - title: Lisa Frankenstein
+          by: '2024'
+        - title: Chungking Express
+          by: '1994'
+        - title: Practical Magic
+          by: '1998'
+        - title: The Holiday
+          by: '2006'
+        - title: Iron Man
+          by: '2008'
+    - name: my type of romance
+      items:
+        - title: Normal People
+          by: '2020'
+        - title: One Day
+          by: '2024'
+        - title: The Notebook
+          by: '2004'
+        - title: La La Land
+          by: '2016'
+        - title: Beauty and the Beast
+          by: '2017'
+        - title: Pride & Prejudice
+          by: '2005'
+        - title: Call Me by Your Name
+          by: '2017'
+        - title: The Wind Rises
+          by: '2013'
+        - title: 'Ponniyin Selvan: Part II'
+          by: '2023'
+        - title: Kaatru Veliyidai
+          by: '2017'
+        - title: Sita Ramam
+          by: '2022'
+        - title: Ae Dil Hai Mushkil
+          by: '2016'
+        - title: Vinnaithaandi Varuvaayaa
+          by: '2010'
+        - title: Neethaane En Ponvasantham
+          by: '2012'
+        - title: Sillunu Oru Kaadhal
+          by: '2006'
+        - title: Sabrina
+          by: '1954'
+        - title: Howl’s Moving Castle
+          by: '2004'
+        - title: Notting Hill
+          by: '1999'
+        - title: 10 Things I Hate About You
+          by: '1999'
+        - title: How to Lose a Guy in 10 Days
+          by: '2003'
+        - title: Vaaranam Aayiram
+          by: '2008'
+        - title: Jeans
+          by: '1998'
+        - title: 'Queen Charlotte: A Bridgerton Story'
+          by: '2023'
+        - title: When Harry Met Sally…
+          by: '1989'
+        - title: Sleepless in Seattle
+          by: '1993'
+        - title: The Holiday
+          by: '2006'
+    - name: scifi
+      items:
+        - title: E.T. the Extra-Terrestrial
+          by: '1982'
+        - title: Tomorrowland
+          by: '2015'
+        - title: Blade Runner 2049
+          by: '2017'
+        - title: I, Robot
+          by: '2004'
+        - title: Atlas
+          by: '2024'
+        - title: Oppenheimer
+          by: '2023'
+        - title: Iron Man
+          by: '2008'
+        - title: Iron Man 2
+          by: '2010'
+        - title: Iron Man 3
+          by: '2013'
+        - title: 'Avengers: Age of Ultron'
+          by: '2015'
+        - title: The Avengers
+          by: '2012'
+        - title: 'Avengers: Infinity War'
+          by: '2018'
+        - title: 'Avengers: Endgame'
+          by: '2019'
+        - title: 'Spider-Man: Brand New Day'
+          by: '2026'
+    - name: chickflick <3
+      items:
+        - title: Mean Girls
+          by: '2004'
+        - title: Legally Blonde
+          by: '2001'
+        - title: Little Women
+          by: '2019'
+        - title: Breakfast at Tiffany’s
+          by: '1961'
+        - title: Sabrina
+          by: '1954'
+        - title: The Devil Wears Prada
+          by: '2006'
+        - title: Clueless
+          by: '1995'
+        - title: The Princess Diaries
+          by: '2001'
+        - title: Wicked
+          by: '2024'
+        - title: Lady Bird
+          by: '2017'
+        - title: Matilda
+          by: '1996'
+        - title: Pitch Perfect
+          by: '2012'
+        - title: Pitch Perfect 2
+          by: '2015'
+        - title: Pitch Perfect 3
+          by: '2017'
+        - title: Mona Lisa Smile
+          by: '2003'
+        - title: Pearl
+          by: '2022'
+        - title: Lost in Translation
+          by: '2003'
+        - title: NANA
+          by: '2006'
+        - title: Lisa Frankenstein
+          by: '2024'
+        - title: Practical Magic
+          by: '1998'
+        - title: Julie & Julia
+          by: '2009'
+        - title: The Holiday
+          by: '2006'
+- id: fashion
+  name: fashion
+  line: what i wear
+  kind: wear
+  object: star
+  about:
+    genre:
+      - Everyday personal style and dressing
+      - Sarees and ethnic wear
+      - Indian fashion and traditional clothing
+      - Minimalism and understated dressing
+      - Accessories, bags, shoes and jewellery
+      - Sustainable and ethical fashion
+      - Celebrity and archival fashion
+    type:
+      - Putting together outfits and styling myself
+      - Creating moodboards and saving outfit inspiration
+      - Collecting fashion references
+      - Customising, altering and styling existing clothes
+      - Observing fashion
+      - Learning about fabrics, garment construction and craftsmanship
+    specifications:
+      - text: I like keeping things uncomplicated and matching them to my own personal aesthetic and style, no matter where the inspiration comes from.
+      - name: Aesthetic
+        text: 90s minimalism; classic and timeless dressing; contemporary minimalism; understated elegance; editorial and model-off-duty style; casual and effortless dressing; modern Indian minimalism; traditional Indian elegance; modern ethnic wear; soft, understated luxury.
+      - name: Influences
+        text: Personal aesthetic; weather and season; comfort and practicality; occasion; mood; celebrity and model references; cultural identity; colours; silhouettes; fit; fabric; texture and quality.
+      - name: Clothing
+        text: Tops, shirts and blouses; trousers, jeans and tailored pants; skirts and dresses; sarees and blouses; kurtas and kurta sets; blazers, jackets and outerwear; everyday basics; formal and occasion wear; shoes; bags; accessories; jewellery and watches.
+    favourites:
+      - Carolyn Bessette-Kennedy
+      - Hailey Bieber
+      - Charlotte York (Sex and the City)
+      - Audrey Hepburn
+      - Princess Diana
+      - Calvin Klein
+      - COS
+      - Massimo Dutti
+      - Prada
+      - 90s Calvin Klein campaigns
+      - 90s minimalist fashion editorials
+      - contemporary model-off-duty looks
+      - modern Indian minimalism
+    references:
+      - Fashion as personal expression and identity
+      - Developing and understanding my own aesthetic
+      - Documenting outfits and everyday style
+      - Finding beauty in simplicity and thoughtful details
+      - Appreciating timeless pieces over short-lived trends
+      - Experimenting with styling
+      - Fashion as an art form and visual culture
+      - Appreciating craftsmanship, fabrics and garment construction
+      - Fashion as something enjoyable rather than complicated
+      - Building a wardrobe that reflects my personality
+  photos:
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+- id: books
+  name: books
+  line: what i read
+  kind: read
+  object: books
+  about:
+    genre:
+      - Contemporary fiction
+      - Literary fiction
+      - Romance
+      - Contemporary romance
+      - Coming-of-age
+      - Feminism and gender studies
+      - Essays and literary criticism
+      - Poetry
+      - Non-fiction and popular science
+      - Crime fiction
+      - Mystery and thriller
+      - Psychological fiction
+      - Classic literature
+      - Philosophy
+      - Psychology
+      - Sociology and social commentary
+      - Short stories
+    type:
+      - Physical printed books
+      - E-books/digital reading
+      - Audiobooks
+      - Reading on my phone or tablet
+      - Buying and collecting physical books
+      - Borrowing from libraries
+      - Reading excerpts, essays and literary articles online
+      - Poetry and short-form writing
+      - A mixture of formats
+    specifications:
+      - text: I go through periods of reading a lot and then taking breaks; often read multiple books simultaneously; annotate, highlight or bookmark passages; save quotes and meaningful excerpts; revisit books I’ve enjoyed; research authors; explore recommendations; choose spontaneously based on covers, titles or descriptions; analyse characters, themes and writing styles; read for entertainment and escapism as well as to learn, question and understand the world.
+    favourites: ''
+    references:
+      - Exploring human relationships and intimacy
+      - Romance and emotional storytelling
+      - Understanding human behaviour and the mind
+      - Existential questions and philosophy
+      - Feminism, identity and social structures
+      - Unconventional narratives and experimental storytelling
+      - Melancholy, introspection and emotional complexity
+      - Coming-of-age and self-discovery
+      - Thought-provoking ideas
+      - Atmospheric settings and immersive worlds
+      - Escapism
+      - Poetry and meaningful passages
+      - Social commentary
+      - Books that challenge my existing beliefs
+  photos:
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+  lists:
+    - name: authors
+      items:
+        - title: Sylvia Plath
+        - title: Haruki Murakami
+        - title: Fyodor Dostoevsky
+        - title: Franz Kafka
+        - title: Sally Rooney
+        - title: Albert Camus
+        - title: Donna Tartt
+        - title: Virginia Woolf
+        - title: Jane Austen
+        - title: Taylor Jenkins Reid
+        - title: Mitch Albom
+        - title: Rupi Kaur
+        - title: Joan Didion
+        - title: Simone de Beauvoir
+        - title: Carl Jung
+        - title: Friedrich Nietzsche
+        - title: bell hooks
+        - title: Hanya Yanagihara
+        - title: Jenny Han
+        - title: George Orwell
+        - title: Coco Mellors
+    - name: books
+      items:
+        - title: The Bell Jar
+          by: Sylvia Plath
+        - title: Norwegian Wood
+          by: Haruki Murakami
+        - title: Kafka on the Shore
+          by: Haruki Murakami
+        - title: Crime and Punishment
+          by: Fyodor Dostoevsky
+        - title: The Metamorphosis
+          by: Franz Kafka
+        - title: The Secret History
+          by: Donna Tartt
+        - title: Pride and Prejudice
+          by: Jane Austen
+        - title: Mrs Dalloway
+          by: Virginia Woolf
+        - title: The Stranger
+          by: Albert Camus
+        - title: '1984'
+          by: George Orwell
+        - title: Normal People
+          by: Sally Rooney
+        - title: Conversations with Friends
+          by: Sally Rooney
+        - title: The Seven Husbands of Evelyn Hugo
+          by: Taylor Jenkins Reid
+        - title: Daisy Jones & The Six
+          by: Taylor Jenkins Reid
+        - title: A Little Life
+          by: Hanya Yanagihara
+        - title: To All the Boys I’ve Loved Before
+          by: Jenny Han
+        - title: Tuesdays with Morrie
+          by: Mitch Albom
+        - title: Milk and Honey
+          by: Rupi Kaur
+        - title: The Second Sex
+          by: Simone de Beauvoir
+        - title: The Year of Magical Thinking
+          by: Joan Didion
+        - title: The Myth of Sisyphus
+          by: Albert Camus
+        - title: Cleopatra and Frankenstein
+          by: Coco Mellors
+        - title: Blue Sisters
+          by: Coco Mellors
+- id: travel
+  name: travel
+  line: where i've been
+  kind: go
+  object: ticket
+  about:
+    genre:
+      - Nature, mountains and landscapes
+      - Beaches and coastal destinations
+      - Countryside and small towns
+      - Road trips and scenic drives
+      - Travelling with friends or family
+      - Solo travel
+      - Weekend getaways and short trips
+      - Longer international trips
+      - Exploring local neighbourhoods and everyday life
+      - Slow travel and relaxed exploration
+      - Cities and urban environments
+    type:
+      - Walking around and discovering places without a strict itinerary
+      - Scenic views and nature
+      - Relaxing at beaches, lakes and scenic locations
+      - Beautiful hotels and accommodation
+      - Bookstores, markets and independent shops
+      - Local events, festivals and performances
+      - Spontaneous day trips
+      - Experiencing everyday life in a different place
+    specifications:
+      - name: Regions
+        text: South India, North America, Western Europe and Southeast Asia.
+      - name: Destinations
+        text: Coastal towns and islands; mountain villages and alpine regions; modern metropolitan cities; quiet countryside destinations; lakeside towns.
+      - name: Planning
+        text: I plan main activities but leave room for spontaneity; prefer flexible trips; research cafés, restaurants, local food and accommodation; save recommendations from social media, blogs and travel videos; enjoy planning trips as much as taking them; sometimes travel spontaneously or at short notice.
+      - name: Accommodation
+        text: Flexible depending on destination and budget, but nothing too extreme; a reasonable balance of comfort, quality and affordability.
+      - name: What matters
+        text: Relaxation; independence and exploring at my own pace; quality time with friends or family; photography and memories; food and cafés; scenery; local culture and lifestyle; shopping, markets and independent boutiques.
+    favourites:
+      - name: Wishlist
+        text: South Korea, Japan, New York City, California, Paris, Bali, Vietnam and Thailand.
+      - name: Favourite back home
+        text: Yelagiri, Tamil Nadu.
+      - name: Hotel
+        text: Zeenath Taj Gardens.
+    references:
+      - Exploring places at my own pace
+      - Discovering cafés and local food
+      - Scenic and photographic experiences
+      - Experiencing local everyday life
+      - A balance of planning and spontaneity
+  photos:
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+- id: diy
+  name: diy
+  line: what i make with my hands
+  kind: make
+  object: pcb
+  about:
+    genre:
+      - Scrapbooking and journaling
+      - Paper crafts, collage and stationery
+      - Digital art and graphic design
+      - Personalising everyday objects
+    type:
+      - Digital and physical projects
+    specifications:
+      - text: I prefer experimenting and figuring things out myself; collect inspiration from Pinterest, Instagram and other platforms; enjoy making things from scratch; make things mainly for myself; alternate between digital and physical projects.
+      - name: Inspirations
+        text: Pinterest moodboards; Instagram and creative accounts; fashion, magazines and editorial design; vintage objects and nostalgic aesthetics; stationery, paper textures and printed materials; films, music and pop culture; random ideas and spontaneous inspiration.
+      - name: Tools
+        text: Canva; Pinterest; physical notebooks and journals; scrapbooking supplies and stationery; scissors, glue and paper-cutting tools.
+      - name: Creations
+        text: Personal scrapbooks and memory books; aesthetic journals and journal spreads; photo collages and moodboards; travel journals; digital posters and graphic compositions; decorative pages with photographs, stickers and ephemera; digital wallpapers and phone backgrounds; magazine- and editorial-inspired layouts.
+    favourites:
+      - Scrapbooking and memory books
+      - Journaling and stationery
+      - Photo collages
+      - Magazine-inspired layouts
+      - Digital posters and graphic compositions
+      - Travel journals and personal archives
+    references:
+      - A creative outlet and way to express myself
+      - Preserving memories and experiences
+      - Making everyday objects feel personal
+      - Relaxing and unwinding
+      - Exploring creativity without rules
+      - Documenting different phases of life
+      - Turning inspiration into something tangible
+      - Combining digital creativity with hands-on work
+      - Experimenting and learning new skills
+      - Something I enjoy doing purely for myself
+  photos:
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+- id: everything-else
+  name: everything else
+  line: the rest of it
+  kind: other
+  object: phone
+  about:
+    favourites:
+      - Cafés and independent spaces
+      - Stationery, notebooks and printed materials
+      - Visual culture, fashion editorials and graphic design
+  photos:
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''

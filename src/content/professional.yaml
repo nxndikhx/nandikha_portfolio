@@ -1,0 +1,99 @@
+# All the text on the Professional page. Edit the words here; the design follows.
+intro: I work on machine learning systems, from computer vision and quantum reinforcement learning to retrieval and monitoring. I’m now studying Autonomous Systems in Germany.
+facts:
+  - [Studying, MSc Autonomous Systems]
+  - [Based in, "Sankt Augustin, Germany"]
+  - [Patent, Published]
+  - [Looking for, "an internship, a student job and a thesis topic from summer semester 2027, with the thesis planned for the winter semester."]
+
+projects:
+  - id: parking
+    short: Smart parking
+    dates: Jan to May 2025
+    title: A quantum machine learning-based smart parking solution with optimised slot allocation and YOLOv11v2 + OCR licence plate detection
+    tag: B.Tech thesis, patent published
+    points:
+      - A computer vision pipeline finds the vehicle with YOLOv11v2, then reads its licence plate with optical character recognition.
+      - Quantum reinforcement learning chooses which slot each car should take.
+      - The prototype shows how hybrid quantum and classical AI could run smart infrastructure.
+    results:
+      - ["97.7%", detection accuracy]
+      - ["87.5%", recall]
+      - ["88%", mAP@0.5]
+      - ["3.2%", slots misallocated]
+      - [">15%", better use of space than classical RL baselines]
+  - id: ivf
+    short: IVF protocols
+    dates: Jun to Nov 2024
+    title: Data-driven optimisation of IVF treatment protocols, a machine learning approach
+    tag: Research prototype
+    points:
+      - A reinforcement learning framework, using Proximal Policy Optimization, that personalises IVF treatment protocols.
+      - The models use patient biomarkers such as AMH, BMI, age and hormone levels to plan dosage schedules and predict the chance of a successful cycle.
+      - In simulated patient cohorts, it predicted cycle success more accurately than baseline machine learning models.
+    link: [Code on GitHub, "https://github.com/nxndikhx/Data-Driven-Optimization-of-IVF-Treatment-Protocols-A-Machine-Learning-Approach"]
+  - id: smartalk
+    short: Smartalk
+    dates: Jan to Jun 2025
+    title: An AI customer support platform built on retrieval-augmented generation
+    tag: Built at NIC, Chennai
+    points:
+      - Answers support questions by finding the right documents first, then passing them to a large language model.
+      - I designed the semantic retrieval pipeline, with HNSW indexing and cosine similarity, to improve query accuracy.
+      - Connecting the language model to live vector database search cut latency and made answers more relevant.
+
+work:
+  - dates: Feb to Apr 2026
+    place: Tata Consultancy Services
+    role: Assistant Systems Engineer, Trainee (Grade Y)
+    points: ["Software and web application development with Java and Spring Boot."]
+  - dates: Jan to Jun 2025
+    place: NIC, Chennai
+    role: Data Science and ML Intern
+    points: ["Built Smartalk, an AI customer support platform using retrieval-augmented generation and vector databases."]
+  - dates: Aug to Nov 2024
+    place: IIT Madras
+    role: Data Analytics Intern, Centre for Computing Resources
+    points:
+      - Installed and configured Fluentd, Prometheus and Grafana for monitoring and visualisation.
+      - Analysed LDAP logs with Python and SQL to find anomalies.
+      - Internship certified by Prof. G. Phanikumar.
+
+education:
+  - [Since Sep 2026, MSc Autonomous Systems, "Hochschule Bonn-Rhein-Sieg, Sankt Augustin", ""]
+  - [2021 to 2025, "B.Tech Computer Science and Engineering", "SRM Institute of Science & Technology, Vadapalani", "8.63"]
+  - [2024, Data Science and Generative AI, NIIT, ""]
+  - [2024, Python for Data Science, NPTEL, ""]
+  - [2020 to 2021, Higher Secondary Certificate, "Alagappa Matriculation Higher Secondary School", "83.23%"]
+  - [2018 to 2019, Secondary School Certificate, SPDH Sindhi Model SS School, "78.2%"]
+
+publication:
+  title: Development of Gallium Silicon Titanium Alloys for Dental Implants
+  where: "In Human Teeth – From Function to Esthetics, IntechOpen, 2022"
+  authors: Tharanikumar S., Krithika C., Nandikha T.
+  note: As a primary content author, I reviewed the literature and drafted the sections on how alloy composition affects strength, corrosion resistance and biocompatibility.
+  url: https://www.intechopen.com/chapters/85172
+
+leadership:
+  - org: Association of Computer Science Engineers club
+    roles: [["Head of Content", "2024 to 2025"], ["Joint Head of Creative Content", "2023 to 2024"]]
+    text: Led campaigns, write-ups and publications for workshops and hackathons, and mentored junior members.
+  - org: SRM Vadapalani Model United Nations
+    roles: [["USG of Content", "2024 to 2025"], ["Co-USG of Content", "2023 to 2024"]]
+    text: Created background guides, delegate materials and research documents for committees.
+  - org: Teaching at SRM Vadapalani
+    roles: [["Data Science tutor", "Feb to Apr 2024"], ["C programming tutor", "Oct to Dec 2022"]]
+    text: Wrote and taught a month-long course on Python, pandas and NumPy, and coached juniors through C labs and exams.
+
+# "used" appears when someone points at the skill. Leave it empty if there is nothing to say.
+skills:
+  - group: Languages
+    items: [[Python, "IIT Madras log analysis, and teaching"], [Java, Tata Consultancy Services], [C, Tutored juniors in it], [C++, ""], [SQL, IIT Madras log analysis]]
+  - group: Machine learning
+    items: [[PyTorch, ""], [TensorFlow, ""], [Keras, ""], [scikit-learn, ""], [pandas, Taught it at SRM], [NumPy, Taught it at SRM], [Matplotlib, ""], [YOLO, Smart parking], ["OCR (Tesseract, Pillow)", Smart parking], [Quantum algorithms, Smart parking]]
+  - group: Data and search
+    items: [[MySQL, ""], [PostgreSQL, ""], [Milvus, ""], [Pinecone, ""], [LDAP, IIT Madras log analysis]]
+  - group: Building and running
+    items: [[Spring Boot, Tata Consultancy Services], [Docker, ""], [Git, ""], [GitHub, ""], [GitLab, ""], [Linux, ""], [Fluentd, IIT Madras monitoring], [Prometheus, IIT Madras monitoring], [Grafana, IIT Madras monitoring], [Elastic, ""], [Kibana, ""]]
+  - group: Spoken
+    items: [[Tamil, Mother tongue], [English, C1 to C2], [German, A1]]

@@ -1,0 +1,14 @@
+{
+  "name": "nandikha-portfolio",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "js-yaml": "^5.6.1"
+  }
+}

@@ -1,0 +1,24 @@
+# Everything on the Now page. Update it whenever something changes.
+# Anything left empty ("") shows as "to come".
+updated: "December 2026"        # for example "January 2027"
+
+# Listening is filled in live by Spotify once that is connected (see SPOTIFY.md).
+# What you write here shows whenever Spotify has nothing to say.
+listening: { title: "Time After Time", by: "Margaret Whiting", note: "" }
+reading:
+  - { title: "Tuesdays with Morrie", by: "Mitch Albom", note: "" }
+  - { title: "Cyberfeminism Index", by: "Mindy Seu", note: "On my reading wishlist" }
+watching:
+  - { title: "While You Were Sleeping", by: "", note: "Film, 1995" }
+  - { title: "Grey’s Anatomy", by: "Shonda Rhimes", note: "TV series" }
+
+# Thought Daughter has its own folder: src/thought-daughter
+
+# Recent snapshots only. Put the photo in public/photos/ and write its name after "file:".
+gallery:
+  - { file: "", title: "", tag: "places" }
+  - { file: "", title: "", tag: "people" }
+  - { file: "", title: "", tag: "things" }
+  - { file: "", title: "", tag: "places" }
+  - { file: "", title: "", tag: "people" }
+  - { file: "", title: "", tag: "things" }

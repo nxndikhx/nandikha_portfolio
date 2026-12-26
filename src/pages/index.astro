@@ -1,0 +1,51 @@
+---
+import Share from '../components/Share.astro';
+import wide from '../img/home/hill-wide.webp';
+import tall from '../img/home/hill-tall.webp';
+import pro from '../img/home/screen-pro.webp';
+import per from '../img/home/screen-per.webp';
+import abo from '../img/home/screen-abo.webp';
+import wri from '../img/home/screen-wri.webp';
+import now from '../img/home/screen-now.webp';
+import con from '../img/home/screen-con.webp';
+import Q from '../content/screens.json';
+const IM = { pro: pro.src, per: per.src, abo: abo.src, wri: wri.src, now: now.src, con: con.src };
+const base = import.meta.env.BASE_URL;
+---
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nandikha Tharanikumar</title><meta name="description" content="Portfolio of Nandikha Tharanikumar, master’s student in Autonomous Systems in Sankt Augustin, Germany.">
+<Share title="Nandikha Tharanikumar — Personal Portfolio" description="Portfolio of Nandikha Tharanikumar, master’s student in Autonomous Systems in Sankt Augustin, Germany." /></head><body><main class="stage"><h1><span>Nandikha</span> <span>Tharanikumar</span></h1>
+<div class="scene wide" data-l="wide"><img src={wide.src} alt="A pile of old monitors glowing on an empty grassy hill at night"></div>
+<div class="scene tall" data-l="tall"><img src={tall.src} alt="A tower of old monitors glowing on an empty grassy hill at night"></div>
+<p class="intro">teaching machines by day, writing by night. <span class="nb">chennai <svg class="arr" viewBox="0 0 11 7" role="img" aria-label="→"><path d="M0 3h7v1H0zM6 1h1v5H6zM7 2h1v3H7zM5 0h1v1H5zM5 6h1v1H5zM8 3h2v1H8z"/></svg> sankt augustin.</span></p></main><div id="note" role="status"></div>
+<script is:inline define:vars={{ Q, IM, base }}>
+const N={pro:'Professional',per:'Personal',abo:'About me',wri:'Writing',now:'Now',con:'Contact'},URLS={pro:base+'professional/',per:base+'personal/',abo:base+'about/',wri:base+'writing/',now:base+'now/',con:base+'contact/'},ids=Object.keys(N);
+function solve(A,b){const n=8;for(let i=0;i<n;i++){let m=i;for(let r=i;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;[A[i],A[m]]=[A[m],A[i]];[b[i],b[m]]=[b[m],b[i]];for(let r=0;r<n;r++)if(r!=i){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}return b.map((v,i)=>v/A[i][i])}
+document.querySelectorAll('.scene').forEach(s=>ids.forEach(k=>{const a=document.createElement('a');a.className='s';a.href=URLS[k]||'#'+k;a.dataset.k=k;a.setAttribute('aria-label',N[k]);a.innerHTML=`<img alt="" src="${IM[k]}">`;s.append(a);
+ a.onclick=e=>{if(URLS[k])return;e.preventDefault();const n=document.getElementById('note');n.textContent=N[k]+' isn’t built yet.';n.className='show';clearTimeout(window.T);window.T=setTimeout(()=>n.className='',2600)}}));
+function place(){document.querySelectorAll('.scene').forEach(s=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;s.querySelectorAll('a.s').forEach(a=>{const q=Q[s.dataset.l][a.dataset.k].map(p=>[p[0]*W/100,p[1]*H/100]),o=[[0,0],[480,0],[480,360],[0,360]],A=[],b=[];
+ o.forEach(([x,y],i)=>{const[u,v]=q[i];A.push([x,y,1,0,0,0,-x*u,-y*u]);b.push(u);A.push([0,0,0,x,y,1,-x*v,-y*v]);b.push(v)});const h=solve(A,b);
+ a.style.transform=`matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,1)`})})}
+place();addEventListener('resize',place);
+</script></body></html>
+<style is:global>@font-face{font-family:JAC;src:url('../fonts/jacquard-24-latin-400-normal.woff2') format('woff2');font-display:swap}
+@font-face{font-family:VT;src:url('../fonts/vt323-latin-400-normal.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box;margin:0}body{background:#040a22;color:#e4ecff;font:24px/1.2 VT,monospace;overflow-x:hidden}
+.stage{position:relative;height:max(100vh,calc(100vw/2.0992));overflow:hidden}
+.scene{position:absolute;top:0;left:50%;height:100%;aspect-ratio:2200/1048;transform:translateX(-50%)}
+.scene.tall{display:none;aspect-ratio:780/1688}
+.scene>img{width:100%;height:100%;display:block}
+.scene::after{content:"";position:absolute;inset:0;background:#020617;opacity:0;transition:opacity .3s;pointer-events:none}
+.scene:has(a:hover)::after,.scene:has(a:focus-visible)::after{opacity:.5}
+a.s{position:absolute;left:0;top:0;width:480px;height:360px;transform-origin:0 0;z-index:2;display:block;border-radius:26px/22px;overflow:hidden;outline:0}
+a.s img{width:100%;height:100%;display:block;opacity:0}
+a.s:hover img,a.s:focus-visible img{opacity:1;animation:on .32s steps(1)}
+a.s:focus-visible{box-shadow:0 0 0 10px #fff}
+@keyframes on{0%{opacity:.2}25%{opacity:1;filter:brightness(1.7)}45%{opacity:.35}65%{opacity:1;filter:brightness(1.25)}100%{opacity:1;filter:none}}
+h1{position:absolute;z-index:3;left:0;right:0;top:2.4vh;text-align:center;font:400 min(8.6vw,14vh)/.9 JAC,serif;pointer-events:none;text-shadow:0 0 .22em rgba(120,165,255,.55)}
+.intro{position:absolute;z-index:3;left:0;right:0;bottom:2.2vh;text-align:center;padding:0 20px;text-wrap:balance;pointer-events:none;text-shadow:0 0 8px #020617,0 0 8px #020617}
+.arr{height:.42em;width:auto;fill:currentColor;shape-rendering:crispEdges;margin:0 .1em .08em;vertical-align:baseline}.nb{white-space:nowrap}
+#note{position:fixed;z-index:9;left:50%;bottom:24px;transform:translateX(-50%);background:#e4ecff;color:#040a22;padding:10px 18px;visibility:hidden;width:max-content;max-width:92vw}#note.show{visibility:visible}
+@media(max-aspect-ratio:1/1){.stage{height:max(100vh,calc(100vw/.4621))}.scene.wide{display:none}.scene.tall{display:block}h1{top:3%;font-size:min(18.4vw,10vh);line-height:.86}h1 span{display:block}.intro{bottom:1.4%;font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>

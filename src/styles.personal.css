@@ -1,0 +1,12 @@
+@font-face { font-family: 'Archivo Narrow'; src: url('./fonts/archivo-narrow-latin-500-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Special Elite'; src: url('./fonts/special-elite-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'VT323'; src: url('./fonts/vt323-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+:root { --pink: #ff6fc0; --ink: #14020c; --pale: #ffd9ee; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--pink); color: var(--ink); font: 500 19px/1.35 'Archivo Narrow', 'Arial Narrow', sans-serif; overflow-x: clip; }
+a { color: inherit; } ul { list-style: none; } img, canvas { display: block; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+.top { position: relative; z-index: 20; display: flex; flex-wrap: wrap; gap: 6px 26px; justify-content: space-between; padding: 18px 2.4vw; font-size: 21px; }
+.top a { text-underline-offset: 4px; }
+.brat { font: 500 1em/.8 'Archivo Narrow', 'Arial Narrow', sans-serif; letter-spacing: -.045em; text-transform: lowercase; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,27 @@
+---
+import Share from '../components/Share.astro';
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>No signal | Nandikha Tharanikumar</title><meta name="robots" content="noindex" /><Share title="No signal | Nandikha Tharanikumar" /></head>
+<body><main>
+  <div class="tube"><div class="x"><h1 class="y">No signal</h1></div></div>
+  <p>The page you’re looking for doesn’t seem to exist. <a href={base}>Back to the hill</a></p>
+</main></body></html>
+<style is:global>
+  @font-face { font-family: VT; src: url('../fonts/vt323-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+  * { box-sizing: border-box; margin: 0; }
+  /* the whole window is the glass of a switched-on monitor with nothing plugged in */
+  body { background: #02040c; color: #e4ecff; font: 26px/1.25 VT, monospace; }
+  main { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; padding: clamp(12px, 2vw, 28px); gap: clamp(12px, 2vw, 24px); }
+  .tube { position: relative; overflow: hidden; border-radius: clamp(26px, 5vw, 70px) / clamp(22px, 4vw, 54px); container-type: size;
+    background: repeating-linear-gradient(#0000 0 2px, rgb(2 4 12 / .28) 2px 4px), radial-gradient(ellipse at 50% 45%, #1a3ec4, #0b2191 60%, #050f4d); box-shadow: inset 0 0 90px #02040c; }
+  .x { position: absolute; left: 0; top: 0; animation: x 17s linear infinite alternate; }
+  .y { width: max-content; padding: .04em .28em .08em; background: #e4ecff; color: #0b2191; font: 400 clamp(56px, 11cqw, 150px)/.95 VT, monospace; animation: y 11s linear infinite alternate; }
+  @keyframes x { from { transform: translateX(6cqw); } to { transform: translateX(calc(94cqw - 100%)); } }
+  @keyframes y { from { transform: translateY(6cqh); } to { transform: translateY(calc(94cqh - 100%)); } }
+  p { text-align: center; text-wrap: balance; padding-bottom: 4px; }
+  a { color: inherit; text-underline-offset: 4px; display: inline-block; padding: 8px 4px; } a:hover { background: #e4ecff; color: #02040c; } a:focus-visible { outline: 3px solid #e4ecff; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .x, .y { animation-play-state: paused; animation-delay: -5s; } }
+</style>

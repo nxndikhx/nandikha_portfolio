@@ -1,0 +1,58 @@
+# All the text on the About me page.
+# To add a clickable note inside a sentence, write [[words people see|the note that opens]].
+standfirst: From Chennai to Sankt Augustin, by way of parking lots, log files and a lot of writing.
+photo: "nandikha.jpg"   # put a photo in public/photos/ and write its file name here, for example me.jpg
+
+story:
+  - place: Chennai
+    text:
+      - I’m Nandikha. I went to school in Chennai and stayed in the city for my first degree, a B.Tech in Computer Science and Engineering at [[SRM in Vadapalani|SRM Institute of Science & Technology, 2021 to 2025. I finished with a grade of 8.63.]].
+  - place: Teaching machines
+    text:
+      - I like machine learning most when it has to deal with the real world. My thesis was a [[parking system|It finds the car with YOLOv11v2, reads the licence plate with OCR, and allocates a slot with quantum reinforcement learning. The patent has been published.]] that sees a car arrive, reads its plate and picks a slot for it.
+      - Before that, I worked on [[IVF treatment|A research prototype that uses reinforcement learning to personalise dosage schedules, tested on simulated patients.]], where the hard part is that every patient is different.
+  - place: Writing by night
+    text:
+      - The other half of my time at university went into words. I led content for the [[Association of Computer Science Engineers club|Head of Content, 2024 to 2025, after a year as Joint Head of Creative Content.]] and for [[SRM Vadapalani Model United Nations|USG of Content, 2024 to 2025, after a year as Co-USG.]]. I also taught [[Python and C|A month-long data science course in 2024, and C programming for juniors in 2022.]] to other students.
+      - I still write essays, stories and opinions, and you’ll find them on the Writing page.
+  - place: First jobs
+    text:
+      - I’ve looked for anomalies in [[server logs|At IIT Madras, with Fluentd, Prometheus, Grafana, Python and SQL.]], built a [[support assistant|Smartalk, at NIC in Chennai. It finds the right documents first, then lets a language model answer.]] that looks things up before it answers, and worked on web applications in Java at [[Tata Consultancy Services|Assistant Systems Engineer, Trainee, February to April 2026.]].
+  - place: Sankt Augustin
+    text:
+      - Since September 2026 I’ve been studying for a master’s in [[Autonomous Systems|At Hochschule Bonn-Rhein-Sieg.]] in Germany. I’m also learning German. I’m at A1, so please speak slowly.
+
+education:
+  - when: Since 2026
+    what: MSc Autonomous Systems
+    where: Hochschule Bonn-Rhein-Sieg, Sankt Augustin
+    more: ["Started in September 2026."]
+  - when: 2021 to 2025
+    what: B.Tech Computer Science and Engineering
+    where: SRM Institute of Science & Technology, Vadapalani
+    more:
+      - "Grade: 8.63"
+      - "Thesis: a quantum machine learning-based smart parking system"
+      - "Electives: Data Mining and Analytics, Neuro-Fuzzy and Genetic Programming, High Performance Computing, Database Security and Privacy, Network Design and Management, Wireless and Mobile Communication, Human Assist Devices, B2B Marketing"
+  - when: "2024"
+    what: Data Science and Generative AI
+    where: NIIT
+    more: ["January to July 2024, alongside the B.Tech."]
+  - when: "2024"
+    what: Python for Data Science
+    where: NPTEL
+    more: ["January to April 2024, alongside the B.Tech."]
+  - when: 2020 to 2021
+    what: Higher Secondary Certificate
+    where: Alagappa Matriculation Higher Secondary School, Purasawalkam
+    more: ["Result: 83.23%"]
+  - when: 2018 to 2019
+    what: Secondary School Certificate
+    where: SPDH Sindhi Model Senior Secondary School, Kellys
+    more: ["Result: 78.2%"]
+
+# Your philosophy. If this is empty (""), the page says it is still being written.
+philosophy: "I want to make technology that pays attention to people, and to write about what happens when it doesn’t."
+
+cv:
+  text: Two pages, with my projects, work, education and skills.

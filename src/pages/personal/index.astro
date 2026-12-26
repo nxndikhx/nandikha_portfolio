@@ -1,0 +1,144 @@
+---
+import Share from '../../components/Share.astro';
+import '../../styles.personal.css';
+import fs from 'node:fs';
+import { load } from 'js-yaml';
+import camera from '../../img/personal/camera.webp';
+import player from '../../img/personal/player.webp';
+import phone from '../../img/personal/phone.webp';
+import pcb from '../../img/personal/pcb.webp';
+import star from '../../img/personal/star.webp';
+import chain from '../../img/personal/chain.webp';
+import pin from '../../img/personal/pin.webp';
+import disc from '../../img/personal/disc.webp';
+import black from '../../img/personal/paper-black.webp';
+import white from '../../img/personal/paper-white.webp';
+import pinkp from '../../img/personal/paper-pink.webp';
+import tape from '../../img/personal/tape.webp';
+import f1 from '../../img/personal/film-1.webp';
+import f2 from '../../img/personal/film-2.webp';
+import f3 from '../../img/personal/film-3.webp';
+const hobbies: any[] = load(fs.readFileSync('src/content/hobbies.yaml', 'utf8')) as any[];
+const h = Object.fromEntries(hobbies.map((x) => [x.id, x]));
+const base = import.meta.env.BASE_URL;
+const kinds = [...new Set(hobbies.map((x) => x.kind))];
+const to = (id: string) => `${base}personal/${id}/`;
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>personal | Nandikha Tharanikumar</title><meta name="description" content="A scrapbook of Nandikha Tharanikumar’s hobbies." /><Share title="personal | Nandikha Tharanikumar" description="A scrapbook of Nandikha Tharanikumar’s hobbies." /></head>
+<body>
+<div class="top"><a href={base}>back to the hill</a>
+  <div class="filters" role="group" aria-label="Show hobbies you can"><button aria-pressed="true" data-k="all">everything</button>{kinds.map((k) => <button aria-pressed="false" data-k={k}>{k}</button>)}</div>
+</div>
+<main class="board">
+  <h1 class="brat">personal</h1>
+
+  <a class="p photography" href={to('photography')} data-k={h.photography.kind}>
+    <span class="strip"><img src={f2.src} alt="" /><img src={f1.src} alt="" /><img src={f3.src} alt="" /></span>
+    <img class="obj" src={camera.src} alt="" />
+    <span class="lab"><b class="brat">{h.photography.name}</b><i>{h.photography.line}</i></span>
+  </a>
+  <a class="p music" href={to('music')} data-k={h.music.kind}>
+    <img class="obj" src={player.src} alt="" /><span class="lab"><b class="brat">{h.music.name}</b><i>{h.music.line}</i></span>
+  </a>
+  <a class="p films" href={to('films')} data-k={h.films.kind}>
+    <img class="obj" src={disc.src} alt="" />
+    <span class="win"><span class="bar">player.exe<u></u></span><canvas id="eye" width="64" height="40"></canvas><span class="ctl"><s></s><em></em></span></span>
+    <span class="lab"><b class="brat">{h.films.name}</b><i>{h.films.line}</i></span>
+  </a>
+  <a class="p fashion" href={to('fashion')} data-k={h.fashion.kind}>
+    <img class="paper" src={black.src} alt="" /><img class="chain" src={chain.src} alt="" /><img class="pin" src={pin.src} alt="" /><img class="obj s1" src={star.src} alt="" /><img class="s2" src={star.src} alt="" />
+    <span class="lab"><b class="brat">{h.fashion.name}</b><i>{h.fashion.line}</i></span>
+  </a>
+  <a class="p books" href={to('books')} data-k={h.books.kind}>
+    <img class="paper" src={white.src} alt="" /><img class="tape" src={tape.src} alt="" />
+    <span class="type">always going back to: A Little Life<br />never finished: The Defining Decade, Meg Jay</span>
+    <span class="lab"><b class="brat">{h.books.name}</b><i>{h.books.line}</i></span>
+  </a>
+  <a class="p travel" href={to('travel')} data-k={h.travel.kind}>
+    <img class="paper" src={pinkp.src} alt="" /><img class="tape" src={tape.src} alt="" />
+    <span class="route">chennai<br /><svg viewBox="0 0 300 22" aria-hidden="true"><path d="M0 11H288M276 2L289 11L276 20" fill="none" stroke="currentColor" stroke-width="3" /></svg>sankt augustin</span>
+    <span class="lab"><b class="brat">{h.travel.name}</b><i>{h.travel.line}</i></span>
+  </a>
+  <a class="p diy" href={to('diy')} data-k={h.diy.kind}>
+    <img class="obj" src={pcb.src} alt="" /><span class="lab"><b class="brat">{h.diy.name}</b><i>{h.diy.line}</i></span>
+  </a>
+  <a class="p everything" href={to('everything-else')} data-k={h['everything-else'].kind}>
+    <img class="obj" src={phone.src} alt="" /><span class="lab"><b class="brat">{h['everything-else'].name}</b><i>{h['everything-else'].line}</i></span>
+  </a>
+</main>
+<script>
+  // filters
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('.p').forEach((p) => { const off = b.dataset.k !== 'all' && p.dataset.k !== b.dataset.k; p.classList.toggle('off', off); p.tabIndex = off ? -1 : 0; });
+    if (b.dataset.k !== 'all') document.querySelector('.p:not(.off)')?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+  // low-resolution eye that follows the pointer
+  const c = document.querySelector<HTMLCanvasElement>('#eye')!, g = c.getContext('2d')!, W = c.width, H = c.height;
+  let tx = 0, ty = 0, ex = 0, ey = 0, lid = 0, raf = 0;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw() {
+    const im = g.createImageData(W, H);
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      const x = (i - W / 2 + .5) / 28, y = (j - H / 2 - 1) / 17, ax = Math.abs(x);
+      const top = -.80 * (1 - ax ** 2.1), lo = .60 * (1 - ax * ax), up = top + (lo - top) * lid;
+      let v = .60 - .2 * y + .05 * Math.sin(i * 1.7 + j * 2.3);
+      if (ax < 1 && y > up && y < lo) {
+        const dx = x * 1.75 - ex * .42, dy = y + .06 - ey * .22, r = Math.hypot(dx, dy);
+        v = .97 - .25 * ax;
+        if (r < .72) v = .36 + .3 * r + .13 * Math.sin(Math.atan2(dy, dx) * 15);
+        if (r > .62 && r < .74) v = .14;
+        if (r < .29) v = .02;
+        if (Math.hypot(dx - .2, dy + .27) < .13) v = 1;
+        if (y - up < .22) v *= .45;
+      } else if (ax < 1.12 && Math.abs(y - (-.80 * (1 - Math.min(ax, 1) ** 2.1)) * (1 - lid) - lo * lid * (ax < 1 ? 1 : 0)) < .13) v = .04;
+      else if (ax < 1 && y < up - .3 && y > up - .4) v = .3;
+      v = Math.max(0, Math.min(1, v)); const k = (j * W + i) * 4;
+      im.data[k] = 42 + 213 * v; im.data[k + 1] = 205 * v * v; im.data[k + 2] = 26 + 212 * v; im.data[k + 3] = 255;
+    }
+    g.putImageData(im, 0, 0);
+  }
+  function tick() { ex += (tx - ex) * .18; ey += (ty - ey) * .18; draw(); raf = Math.abs(tx - ex) + Math.abs(ty - ey) > .01 ? requestAnimationFrame(tick) : 0; }
+  addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); tx = Math.max(-1, Math.min(1, (e.clientX - r.x - r.width / 2) / 500)); ty = Math.max(-1, Math.min(1, (e.clientY - r.y - r.height / 2) / 400)); if (!raf && !calm) raf = requestAnimationFrame(tick); });
+  draw();
+  if (!calm) setInterval(() => { let n = 0; const s = setInterval(() => { lid = [.5, .95, .95, .5, 0][n++]; draw(); if (n > 4) clearInterval(s); }, 55); }, 5200);
+</script>
+</body></html>
+<style is:global>
+  .filters { display: flex; flex-wrap: wrap; gap: 4px 20px; } .filters button { font: inherit; background: none; border: 0; color: inherit; cursor: pointer; padding: 2px 0; } .filters button:hover { text-decoration: underline; text-underline-offset: 4px; } .filters [aria-pressed=true] { background: var(--ink); color: var(--pink); padding-inline: 9px; }
+  .board { position: relative; height: 190vw; margin-top: -10px; overflow: clip; }
+  h1.brat { font-size: 30.5vw; line-height: .9; text-align: center; filter: blur(.32vw); transform: scaleX(.985); user-select: none; }
+  .p { position: absolute; text-decoration: none; transition: opacity .35s, filter .35s; } .p img { width: 100%; height: auto; }
+  .p .obj { transition: transform .45s cubic-bezier(.2, .9, .25, 1.15); filter: drop-shadow(0 1.2vw 1.1vw rgba(70, 0, 42, .38)); }
+  .p:hover .obj, .p:focus-visible .obj { transform: translateY(-1.2vw) rotate(-2.5deg) scale(1.03); }
+  .p.off { opacity: .1; filter: blur(6px); pointer-events: none; }
+  .lab { position: absolute; z-index: 5; width: max-content; } .lab b { display: block; font-size: 6.2vw; line-height: .86; filter: blur(.1vw); transition: filter .2s; } .lab i { font-style: normal; font-size: max(17px, 1.45vw); display: block; margin-top: .5vw; }
+  .p:hover .lab b, .p:focus-visible .lab b { filter: none; }
+  .paper { filter: drop-shadow(0 .5vw .7vw rgba(70, 0, 42, .35)); } .tape { position: absolute; width: 11vw !important; }
+
+  .photography { left: 3vw; top: 23.5vw; width: 46vw; height: 32vw; } .strip { position: absolute; left: -7vw; top: 1vw; width: 58vw; display: flex; gap: .8vw; padding: 2.3vw .8vw; transform: rotate(-5deg); background: #0c0409; -webkit-mask: radial-gradient(#000 0 0); background-image: repeating-linear-gradient(90deg, transparent 0 1vw, #ff6fc0 1vw 2vw, transparent 2vw 2.6vw), repeating-linear-gradient(90deg, transparent 0 1vw, #ff6fc0 1vw 2vw, transparent 2vw 2.6vw); background-size: 100% 1vw, 100% 1vw; background-position: 0 .65vw, 0 calc(100% - .65vw); background-repeat: no-repeat; } .strip img { width: calc((100% - 1.6vw) / 3); aspect-ratio: 4/3; object-fit: cover; }
+  .photography .obj { position: absolute; width: 31vw; left: 10vw; top: 5vw; } .photography .lab { left: 1vw; top: 26.5vw; }
+  .music { left: 61vw; top: 21vw; width: 28vw; } .music .lab { left: -14.5vw; bottom: 0; }
+  .films { left: 47vw; top: 60vw; width: 32vw; } .films .obj { position: absolute; width: 27vw; right: -15vw; top: 1vw; } .films:hover .obj { transform: translateX(3vw) rotate(24deg); }
+  .win { position: relative; display: block; background: #f3c6de; border: .22vw solid; border-color: #fff #6b0f43 #6b0f43 #fff; padding: .25vw; box-shadow: 0 1vw 1.4vw rgba(70, 0, 42, .35); } .win .bar { display: flex; justify-content: space-between; align-items: center; background: var(--ink); color: var(--pale); font: 400 max(16px, 1.7vw)/1.3 'VT323', monospace; padding: 0 .7vw; } .win u { width: 1.1vw; height: 1vw; background: var(--pink); } .win canvas { width: 100%; height: auto; image-rendering: pixelated; } .ctl { display: flex; align-items: center; gap: 1vw; padding: .8vw; } .ctl s { width: 0; height: 0; border-left: 1.4vw solid var(--ink); border-block: .85vw solid transparent; } .ctl em { flex: 1; height: .3vw; background: linear-gradient(90deg, var(--ink) 34%, #c98aad 34%); }
+  .films .lab { left: -17vw; top: 9vw; }
+  .fashion { left: -5vw; top: 84vw; width: 60vw; } .fashion .chain { position: absolute; width: 48vw; left: 8vw; top: -.5vw; } .fashion .pin { position: absolute; width: 21vw; left: 9vw; top: 25vw; } .fashion .obj { position: absolute; width: 21vw; left: 33vw; top: 10vw; } .fashion .s2 { position: absolute; width: 7vw; left: 28.5vw; top: 8.5vw; transform: rotate(-28deg); } .fashion .lab { color: var(--pink); left: 9vw; top: 14.5vw; } .fashion .lab b { font-size: 9vw; }
+  .books { left: 58vw; top: 98vw; width: 39vw; transform: rotate(2.5deg); } .books .tape { left: 14vw; top: -1.6vw; transform: rotate(-4deg); } .type { position: absolute; left: 4vw; top: 3.6vw; font: 400 max(13px, 1.42vw)/1.85 'Special Elite', monospace; } .type s { background: var(--ink); color: transparent; text-decoration: none; user-select: none; } .books .lab { left: 4vw; bottom: 3.2vw; } .books .lab b { font-size: 7vw; }
+  .travel { left: 5vw; top: 131vw; width: 38vw; transform: rotate(-3deg); } .travel .tape { left: -3.5vw; top: .4vw; transform: rotate(-38deg); } .route { position: absolute; left: 4vw; top: 4.4vw; font-size: 3.5vw; line-height: 1.04; letter-spacing: -.03em; } .route svg { width: 20vw; display: block; margin: .5vw 0; } .travel .lab { left: 4vw; bottom: 2.8vw; }
+  .diy { left: 49vw; top: 132vw; width: 47vw; } .diy .lab { left: 5vw; bottom: -4vw; }
+  .everything { left: 24vw; top: 153vw; width: 19vw; } .everything .lab { left: 21vw; top: 17vw; } .everything .lab b { font-size: 8vw; }
+
+  @media (max-width: 760px) {
+    .board { height: auto; display: flex; flex-direction: column; gap: 62px; padding: 0 5vw 70px; margin-top: 0; } h1.brat { font-size: 31vw; margin-bottom: -40px; }
+    .p { position: relative; left: auto !important; top: auto !important; } .lab, .p .lab { position: relative; left: 0 !important; top: auto !important; bottom: auto !important; margin-top: 14px; } .lab b, .p .lab b { font-size: 15vw !important; } .lab i { font-size: 19px; }
+    .photography { width: 100%; height: auto; padding-top: 58vw; } .strip { width: 124vw; left: -14vw; top: 5vw; padding: 5vw 1.6vw; background-size: 100% 2vw, 100% 2vw; background-position: 0 1.5vw, 0 calc(100% - 1.5vw); } .photography .obj { width: 66vw; left: 12vw; top: 2vw; }
+    .music { width: 62%; align-self: flex-end; } .films { width: 76%; } .films .obj { width: 50vw; right: -28vw; } .win .bar { font-size: 19px; } .win u { width: 12px; height: 11px; }
+    .fashion { width: 112vw; margin-left: -11vw; padding-bottom: 0; } .fashion .lab { position: absolute; left: 14vw !important; top: 24vw !important; margin: 0; } .fashion .chain { width: 90vw; left: 12vw; } .fashion .obj { width: 40vw; left: 62vw; top: 20vw; } .fashion .s2 { width: 13vw; left: 55vw; top: 17vw; } .fashion .pin { width: 38vw; left: 16vw; top: 50vw; }
+    .books, .travel { width: 100%; } .books .lab, .travel .lab { position: absolute; left: 8vw !important; bottom: 7vw !important; margin: 0; } .type { left: 8vw; top: 9vw; font-size: 14px; line-height: 1.7; } .route { left: 9vw; top: 9vw; font-size: 8vw; } .route svg { width: 46vw; } .tape { width: 26vw !important; } .books .lab b { font-size: 13vw !important; }
+    .diy { width: 104%; } .everything { width: 52%; } .everything .lab { width: max-content; }
+    .p .obj { filter: drop-shadow(0 10px 10px rgba(70, 0, 42, .38)); }
+  }
+</style>
