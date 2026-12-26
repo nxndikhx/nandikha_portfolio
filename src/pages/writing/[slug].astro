@@ -31,13 +31,21 @@ const { Content } = p;
   const book = document.querySelector<HTMLElement>('.book')!, leaf = book.querySelector<HTMLElement>('.leaf')!, flow = leaf.querySelector<HTMLElement>('.flow')!, slug = book.dataset.slug!;
   const [prev, next] = document.querySelectorAll<HTMLButtonElement>('.turn button'), num = document.querySelector<HTMLElement>('.turn span')!;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let at = 0, total = 1, busy = false;
-  book.classList.add('paged');
+  // phones scroll through the whole piece; bigger screens turn pages. A saved place is a page number, or a share of the piece (0 to .99) on phones
+  const phone = matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 500px)'); let share = 0, started = false;
+  const top = () => leaf.getBoundingClientRect().top + scrollY;
+  function layout() {
+    const scroll = phone.matches; book.classList.toggle('paged', !scroll); document.querySelector<HTMLElement>('.turn')!.hidden = scroll;
+    if (!scroll) { if (share) { at = 0; measure(); at = Math.min(total - 1, Math.floor(share * total)); share = 0; } return measure(); }
+    flow.style.transform = ''; if (!started && share > .01) scrollTo(0, top() + share * leaf.offsetHeight);
+  }
+  addEventListener('scroll', () => { if (!phone.matches || !started) return; share = Math.min(.99, Math.max(0, (scrollY - top()) / leaf.offsetHeight)); const s = saved(); if (slug in s) { s[slug] = share; save(s); } }, { passive: true });
   const step = () => flow.clientWidth + parseFloat(getComputedStyle(flow).columnGap);
   const place = (f: HTMLElement, n: number) => { f.style.transform = `translateX(${-n * step()}px)`; };
   function measure() { total = Math.max(1, Math.ceil((flow.scrollWidth + parseFloat(getComputedStyle(flow).columnGap)) / step() - .04)); at = Math.min(at, total - 1); place(flow, at); label(); }
   function label() { num.textContent = `page ${at + 1} of ${total}`; prev.disabled = at === 0; next.disabled = at === total - 1; document.querySelector<HTMLElement>('.turn')!.hidden = total < 2; }
   function go(d: number) {
-    const to = at + d; if (busy || to < 0 || to >= total) return;
+    const to = at + d; if (phone.matches || busy || to < 0 || to >= total) return;
     const s = saved(); if (slug in s) { s[slug] = to; save(s); }
     if (calm) { at = to; place(flow, at); return label(); }
     busy = true; const sheet = leaf.cloneNode(true) as HTMLElement; sheet.classList.add('sheet', d > 0 ? 'out' : 'in'); sheet.setAttribute('aria-hidden', 'true'); place(sheet.querySelector('.flow')!, d > 0 ? at : to);
@@ -47,7 +55,9 @@ const { Content } = p;
   prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
   addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
   let sx = 0; leaf.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true }); leaf.addEventListener('touchend', (e) => { const m = e.changedTouches[0].clientX - sx; if (Math.abs(m) > 50) go(m < 0 ? 1 : -1); }, { passive: true });
-  wire(() => {}, () => at); at = saved()[slug] || 0; document.fonts.ready.then(measure); addEventListener('resize', measure);
+  wire(() => {}, () => phone.matches ? share : at);
+  const kept = saved()[slug] || 0; if (kept % 1) share = kept; else at = kept;
+  layout(); document.fonts.ready.then(() => { layout(); started = true; }); addEventListener('resize', layout);
 </script>
 </body></html>
 <style is:global>
@@ -66,5 +76,5 @@ const { Content } = p;
   .creative-writing { --sheet: var(--night); --inkc: var(--violet); --cols: 1; --cg: 6vw; --gap: 1.7em; } .creative-writing main { max-width: 860px; margin: 0 auto; } .creative-writing h1 { font: 400 clamp(34px, 4.4vw, 64px)/1.15 var(--type); color: var(--pale); } .creative-writing .leaf { border: 1px solid var(--violet); padding: clamp(28px, 7vw, 100px); } .creative-writing .flow { font: 400 20px/1.9 var(--type); }
   .verse .flow p { break-inside: avoid; }
   @media (max-width: 760px) { .verse .flow { font-size: 17px; } }
-  @media (max-width: 760px) { body[class] { --cols: 1; --cg: 40px; } .paged .leaf { height: calc(100svh - 120px); } .essays h1 { font-size: 17vw; } .perspectives h1 { font-size: min(17vw, calc(86vw / (var(--len) * .68 + .5))); } }
+  @media (max-width: 760px) { body[class] { --cols: 1; --cg: 40px; } .essays h1 { font-size: 17vw; } .perspectives h1 { font-size: min(17vw, calc(86vw / (var(--len) * .68 + .5))); } }
 </style>
