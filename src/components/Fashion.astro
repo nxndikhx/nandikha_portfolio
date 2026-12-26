@@ -11,8 +11,6 @@ const face: any = { Prada: 'instrument', 'Massimo Dutti': 'standard', 'Marks and
     <h2>looks</h2><ul>{h.looks.map((x: string) => <li>{x}</li>)}</ul>
   </div>
 </div>
-<p class="say">{h.statement}</p>
-<div class="groups">{h.groups.map((g: any) => <section><h2>{g.name}</h2><ul>{g.items.map((x: string) => <li>{x}</li>)}</ul></section>)}</div>
 <style>
   @font-face { font-family: 'Inter Tight'; src: url('../fonts/inter-tight-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
   @font-face { font-family: 'Instrument Serif'; src: url('../fonts/instrument-serif-latin-400-normal.woff2') format('woff2'); font-display: swap; }
@@ -29,13 +27,10 @@ const face: any = { Prada: 'instrument', 'Massimo Dutti': 'standard', 'Marks and
   h2 { font: 500 clamp(30px, 2.7vw, 42px)/1 'Archivo Narrow', sans-serif; letter-spacing: -.035em; }
   .care { position: relative; transform: rotate(1.5deg); background: repeating-linear-gradient(90deg, transparent 0 2px, rgba(0, 0, 0, .03) 2px 4px), #fdf8fb; box-shadow: var(--lift); padding: 50px 26px 34px; font-size: 21px; line-height: 1.2; } .care::before { content: ""; position: absolute; left: 14px; right: 14px; top: 16px; border-top: 4px dashed var(--thread); }
   .care ul { margin: 12px 0 34px; border-top: 2px solid; } .care ul:last-child { margin-bottom: 0; } .care li { padding: 9px 0 10px; border-bottom: 1px solid; } small { display: block; font-size: 17px; }
-  .say { font-size: clamp(30px, 4.1vw, 66px); line-height: 1.04; letter-spacing: -.04em; padding: 0 3.4vw; margin-top: 8vw; max-width: 21em; text-wrap: pretty; }
-  .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5vw 3vw; padding: 0 3.4vw; margin-top: 6vw; } .groups ul { margin-top: 14px; border-top: 3px solid; font-size: 20px; line-height: 1.22; } .groups li { padding: 8px 0 9px; border-bottom: 1px solid; }
   @media (min-width: 761px) { .labels { margin-top: -15vw; position: relative; z-index: 2; } }
-  @media (max-width: 1023px) { .groups { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 760px) {
     .wear { grid-template-columns: 1fr; padding: 34px 6vw 0; gap: 56px; } .labels { grid-template-columns: 1fr; gap: 20px; padding: 0; } .labels li:nth-child(n) { transform: rotate(var(--r, -1.6deg)); } .labels li:nth-child(even) { --r: 1.6deg; width: 90%; justify-self: end; } .labels li:nth-child(odd) { width: 92%; }
     .labels a { height: 34vw; gap: 8px; } .labels b { font-size: min(18cqw, calc(156cqw / var(--n))); } .labels span { font-size: 19px; }
-    .care { width: 88%; justify-self: center; } .say { padding: 0 5vw; margin-top: 70px; } .groups { grid-template-columns: 1fr; gap: 44px; padding: 0 5vw; margin-top: 60px; }
+    .care { width: 88%; justify-self: center; }
   }
 </style>

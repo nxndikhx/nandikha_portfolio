@@ -1,0 +1,16 @@
+---
+// The opening line, the links to longer lists and the short lists on every hobby page.
+const { h, jump } = Astro.props;
+---
+{h.statement && <p class="say">{h.statement}</p>}
+{jump.length > 0 && <nav class="jump" aria-label="Favourites">{jump.map(([id, name]: string[]) => <a href={`#${id}`}>{name}</a>)}</nav>}
+<div class:list={['groups', { one: h.groups.length === 1 }]}>{h.groups.map((g: any) => <section><h2>{g.name}</h2><ul>{g.items.map((x: string) => <li>{x}</li>)}</ul></section>)}</div>
+<style>
+  .say { font-size: clamp(30px, 4.1vw, 66px); line-height: 1.04; letter-spacing: -.04em; padding: 0 3.4vw; margin-top: 6vw; max-width: 21em; text-wrap: pretty; }
+  .jump { display: flex; flex-wrap: wrap; gap: 6px 1.1em; padding: 0 3.4vw; margin-top: 5vw; font-size: clamp(30px, 4.1vw, 66px); line-height: 1.1; letter-spacing: -.04em; } .jump a { text-decoration-thickness: 3px; text-underline-offset: .12em; }
+  .groups { columns: 3; column-gap: 3vw; padding: 0 3.4vw; margin-top: 5vw; } section { break-inside: avoid; padding-bottom: 60px; }
+  h2 { font: 500 clamp(30px, 2.7vw, 42px)/1 'Archivo Narrow', sans-serif; letter-spacing: -.035em; } ul { margin-top: 14px; border-top: 3px solid; font-size: 20px; line-height: 1.22; } li { padding: 8px 0 9px; border-bottom: 1px solid; }
+  .one { columns: 1; } .one ul { font-size: clamp(26px, 3.1vw, 48px); line-height: 1.06; letter-spacing: -.035em; } .one li { padding: 12px 0 14px; }
+  @media (max-width: 1023px) { .groups { columns: 2; } .one { columns: 1; } }
+  @media (max-width: 760px) { .say, .jump, .groups { padding: 0 5vw; } .say { margin-top: 50px; } .jump { margin-top: 44px; } .groups { columns: 1; margin-top: 54px; } section { padding-bottom: 44px; } }
+</style>

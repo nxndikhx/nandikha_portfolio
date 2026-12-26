@@ -9,35 +9,41 @@
   line: what i point the camera at
   kind: see
   object: camera
-  about:
-    genre:
-      - Everyday life and candid moments
-      - Architecture and buildings
-      - Nature and landscapes
-      - Fashion and outfit photography
-      - Street photography
-      - Cinematic/editorial photography
-    type:
-      - Smartphone photography
-    specifications:
-      - name: Shooting
-        text: Mostly spontaneous, in the moment; sometimes plans shots around outfits, places or aesthetics.
-      - name: Editing
-        text: Basic adjustments such as brightness, contrast and cropping.
-    favourites:
-      - Everyday candid moments
-      - Architecture and buildings
-      - Street photography
-      - Nature and little details
-      - Cinematic compositions
-      - Outfit and editorial photography
-    references:
-      - A visual diary of everyday life
-      - Places visited and experienced
-      - Fashion, outfits and personal style
-      - Nature and beautiful details
-      - Architecture, streets and surroundings
-      - A collection of moments not to forget
+  groups:
+    - name: genre
+      items:
+        - Everyday life and candid moments
+        - Architecture and buildings
+        - Nature and landscapes
+        - Fashion and outfit photography
+        - Street photography
+        - Cinematic and editorial photography
+    - name: type
+      items:
+        - Smartphone photography
+    - name: shooting
+      items:
+        - Mostly spontaneous, in the moment
+        - Sometimes I plan shots around outfits, places or aesthetics
+    - name: editing
+      items:
+        - Basic adjustments such as brightness, contrast and cropping
+    - name: favourites
+      items:
+        - Everyday candid moments
+        - Architecture and buildings
+        - Street photography
+        - Nature and little details
+        - Cinematic compositions
+        - Outfit and editorial photography
+    - name: personal references
+      items:
+        - A visual diary of everyday life
+        - Places visited and experienced
+        - Fashion, outfits and personal style
+        - Nature and beautiful details
+        - Architecture, streets and surroundings
+        - A collection of moments not to forget
   photos:
     - file: ''
       title: ''
@@ -62,57 +68,50 @@
   line: what's in my headphones
   kind: hear
   object: player
-  about:
-    genre:
-      - Rock/Alternative Rock
-      - Indie/Alternative
-      - R&B/Contemporary R&B
-      - Pop
-      - Jazz
-      - Tamil
-      - Lo-fi/Ambient
-      - K-Jazz
-    type:
-      - Streaming
-      - Self-curated playlists
-      - Discovering music through friends and recommendations
-      - Music videos and visual performances
-    specifications:
-      - name: Listening
-        text: Almost constantly throughout the day.
-      - name: Influences
-        text: Mood, activity, season, weather, surroundings, aesthetics, atmosphere, nostalgia and memories.
-      - name: Organisation
-        text: Playlists based on moods, activities, eras or decades.
-    favourites: ''
-    references:
-      - Music is a constant companion in everyday life
-      - Helps me process emotions
-      - Connects me to memories and specific periods
-      - Helps me focus and be productive
-      - I associate songs with people or places
-      - A form of self-expression and identity
-      - I enjoy discovering unfamiliar sounds and artists
-      - I appreciate lyrics, storytelling and composition
-  photos:
-    - file: ''
-      title: ''
-      note: ''
-    - file: ''
-      title: ''
-      note: ''
-    - file: ''
-      title: ''
-      note: ''
-    - file: ''
-      title: ''
-      note: ''
-    - file: ''
-      title: ''
-      note: ''
-    - file: ''
-      title: ''
-      note: ''
+  groups:
+    - name: genre
+      items:
+        - Rock and alternative rock
+        - Indie and alternative
+        - R&B and contemporary R&B
+        - Pop
+        - Jazz
+        - Tamil
+        - Lo-fi and ambient
+        - K-Jazz
+    - name: type
+      items:
+        - Streaming
+        - Self-curated playlists
+        - Discovering music through friends and recommendations
+        - Music videos and visual performances
+    - name: listening
+      items:
+        - Almost constantly throughout the day
+    - name: influences
+      items:
+        - Mood
+        - Activity
+        - Season
+        - Weather
+        - Surroundings
+        - Aesthetics
+        - Atmosphere
+        - Nostalgia
+        - Memories
+    - name: organisation
+      items:
+        - Playlists based on moods, activities, eras or decades
+    - name: personal references
+      items:
+        - Music is a constant companion in everyday life
+        - Helps me process emotions
+        - Connects me to memories and specific periods
+        - Helps me focus and be productive
+        - I associate songs with people or places
+        - A form of self-expression and identity
+        - I enjoy discovering unfamiliar sounds and artists
+        - I appreciate lyrics, storytelling and composition
   lists:
     - name: artists and bands
       items:
@@ -145,13 +144,13 @@
         - title: Taylor Swift
     - name: albums
       items:
-        - title: You Seem pretty Sad for a girl so in love
+        - title: You Seem Pretty Sad for a Girl So in Love
           by: Olivia Rodrigo
         - title: Grace
           by: Jeff Buckley
         - title: Folklore
           by: Taylor Swift
-        - title: Daughter from hell
+        - title: Daughter from Hell
           by: Gracie Abrams
         - title: Minor
           by: Gracie Abrams
@@ -234,45 +233,6 @@
         - title: Heaven or Las Vegas
         - title: Somebody Already Broke My Heart
         - title: How Can You Mend a Broken Heart
-- id: films
-  name: films
-  line: what i watch
-  kind: see
-  object: disc
-  about:
-    genre:
-      - Romance
-      - Romantic comedy
-      - Drama
-      - Coming-of-age
-      - Horror
-      - Psychological horror
-      - Science fiction
-      - Comedy
-      - Animation
-      - Slice of life
-      - Experimental/art house
-    type:
-      - Feature films
-      - TV series
-      - Limited series and miniseries
-      - Anime
-      - Animated films
-      - Independent and art-house films
-      - Foreign-language cinema
-      - YouTube video essays about films and cinema
-      - A mixture of everything
-    specifications:
-      - name: Where
-        text: Streaming platforms, laptop or computer, phone or tablet, television and cinemas.
-      - name: How
-        text: Alone and with others; binge-watching; rewatching favourites.
-      - name: Discovering
-        text: Friends; streaming recommendations; Letterboxd and IMDb; YouTube; social media; filmographies; festivals; independent cinema; spontaneous choices.
-    favourites: ''
-    references:
-      - Noticing cinematography and visual details
-      - Analysing plot, characters and themes
   photos:
     - file: ''
       title: ''
@@ -292,6 +252,63 @@
     - file: ''
       title: ''
       note: ''
+- id: films
+  name: films
+  line: what i watch
+  kind: see
+  object: disc
+  groups:
+    - name: genre
+      items:
+        - Romance
+        - Romantic comedy
+        - Drama
+        - Coming-of-age
+        - Horror
+        - Psychological horror
+        - Science fiction
+        - Comedy
+        - Animation
+        - Slice of life
+        - Experimental and art house
+    - name: type
+      items:
+        - Feature films
+        - TV series
+        - Limited series and miniseries
+        - Anime
+        - Animated films
+        - Independent and art-house films
+        - Foreign-language cinema
+        - YouTube video essays about films and cinema
+        - A mixture of everything
+    - name: where
+      items:
+        - Streaming platforms
+        - Laptop or computer
+        - Phone or tablet
+        - Television
+        - Cinemas
+    - name: how
+      items:
+        - Alone and with others
+        - Binge-watching
+        - Rewatching favourites
+    - name: discovering
+      items:
+        - Friends
+        - Streaming recommendations
+        - Letterboxd and IMDb
+        - YouTube
+        - Social media
+        - Filmographies
+        - Festivals
+        - Independent cinema
+        - Spontaneous choices
+    - name: personal references
+      items:
+        - Noticing cinematography and visual details
+        - Analysing plot, characters and themes
   lists:
     - name: art that imitates life
       items:
@@ -603,12 +620,30 @@
           by: '2009'
         - title: The Holiday
           by: '2006'
+  photos:
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
 - id: fashion
   name: fashion
   line: what i wear
   kind: wear
   object: star
-  about: {}
   statement: I like keeping things uncomplicated and matching them to my own personal aesthetic and style, no matter where the inspiration comes from.
   labels:
     - name: Calvin Klein
@@ -729,72 +764,65 @@
   line: what i read
   kind: read
   object: books
-  about:
-    genre:
-      - Contemporary fiction
-      - Literary fiction
-      - Romance
-      - Contemporary romance
-      - Coming-of-age
-      - Feminism and gender studies
-      - Essays and literary criticism
-      - Poetry
-      - Non-fiction and popular science
-      - Crime fiction
-      - Mystery and thriller
-      - Psychological fiction
-      - Classic literature
-      - Philosophy
-      - Psychology
-      - Sociology and social commentary
-      - Short stories
-    type:
-      - Physical printed books
-      - E-books/digital reading
-      - Audiobooks
-      - Reading on my phone or tablet
-      - Buying and collecting physical books
-      - Borrowing from libraries
-      - Reading excerpts, essays and literary articles online
-      - Poetry and short-form writing
-      - A mixture of formats
-    specifications:
-      - text: I go through periods of reading a lot and then taking breaks; often read multiple books simultaneously; annotate, highlight or bookmark passages; save quotes and meaningful excerpts; revisit books I’ve enjoyed; research authors; explore recommendations; choose spontaneously based on covers, titles or descriptions; analyse characters, themes and writing styles; read for entertainment and escapism as well as to learn, question and understand the world.
-    favourites: ''
-    references:
-      - Exploring human relationships and intimacy
-      - Romance and emotional storytelling
-      - Understanding human behaviour and the mind
-      - Existential questions and philosophy
-      - Feminism, identity and social structures
-      - Unconventional narratives and experimental storytelling
-      - Melancholy, introspection and emotional complexity
-      - Coming-of-age and self-discovery
-      - Thought-provoking ideas
-      - Atmospheric settings and immersive worlds
-      - Escapism
-      - Poetry and meaningful passages
-      - Social commentary
-      - Books that challenge my existing beliefs
-  photos:
-    - file: ''
-      title: ''
-      note: ''
-    - file: ''
-      title: ''
-      note: ''
-    - file: ''
-      title: ''
-      note: ''
-    - file: ''
-      title: ''
-      note: ''
-    - file: ''
-      title: ''
-      note: ''
-    - file: ''
-      title: ''
-      note: ''
+  statement: I go through periods of reading a lot and then taking breaks.
+  groups:
+    - name: genre
+      items:
+        - Contemporary fiction
+        - Literary fiction
+        - Romance
+        - Contemporary romance
+        - Coming-of-age
+        - Feminism and gender studies
+        - Essays and literary criticism
+        - Poetry
+        - Non-fiction and popular science
+        - Crime fiction
+        - Mystery and thriller
+        - Psychological fiction
+        - Classic literature
+        - Philosophy
+        - Psychology
+        - Sociology and social commentary
+        - Short stories
+    - name: type
+      items:
+        - Physical printed books
+        - E-books and digital reading
+        - Audiobooks
+        - Reading on my phone or tablet
+        - Buying and collecting physical books
+        - Borrowing from libraries
+        - Reading excerpts, essays and literary articles online
+        - Poetry and short-form writing
+        - A mixture of formats
+    - name: how i read
+      items:
+        - Often read multiple books simultaneously
+        - Annotate, highlight or bookmark passages
+        - Save quotes and meaningful excerpts
+        - Revisit books I’ve enjoyed
+        - Research authors
+        - Explore recommendations
+        - Choose spontaneously based on covers, titles or descriptions
+        - Analyse characters, themes and writing styles
+        - Read for entertainment and escapism as well as to learn, question and understand the world
+    - name: personal references
+      items:
+        - Exploring human relationships and intimacy
+        - Romance and emotional storytelling
+        - Understanding human behaviour and the mind
+        - Existential questions and philosophy
+        - Feminism, identity and social structures
+        - Unconventional narratives and experimental storytelling
+        - Melancholy, introspection and emotional complexity
+        - Coming-of-age and self-discovery
+        - Thought-provoking ideas
+        - Atmospheric settings and immersive worlds
+        - Escapism
+        - Poetry and meaningful passages
+        - Social commentary
+        - Books that challenge my existing beliefs
   lists:
     - name: authors
       items:
@@ -867,57 +895,112 @@
           by: Coco Mellors
         - title: Blue Sisters
           by: Coco Mellors
+  photos:
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
+    - file: ''
+      title: ''
+      note: ''
 - id: travel
   name: travel
   line: where i've been
   kind: go
   object: ticket
-  about:
-    genre:
-      - Nature, mountains and landscapes
-      - Beaches and coastal destinations
-      - Countryside and small towns
-      - Road trips and scenic drives
-      - Travelling with friends or family
-      - Solo travel
-      - Weekend getaways and short trips
-      - Longer international trips
-      - Exploring local neighbourhoods and everyday life
-      - Slow travel and relaxed exploration
-      - Cities and urban environments
-    type:
-      - Walking around and discovering places without a strict itinerary
-      - Scenic views and nature
-      - Relaxing at beaches, lakes and scenic locations
-      - Beautiful hotels and accommodation
-      - Bookstores, markets and independent shops
-      - Local events, festivals and performances
-      - Spontaneous day trips
-      - Experiencing everyday life in a different place
-    specifications:
-      - name: Regions
-        text: South India, North America, Western Europe and Southeast Asia.
-      - name: Destinations
-        text: Coastal towns and islands; mountain villages and alpine regions; modern metropolitan cities; quiet countryside destinations; lakeside towns.
-      - name: Planning
-        text: I plan main activities but leave room for spontaneity; prefer flexible trips; research cafés, restaurants, local food and accommodation; save recommendations from social media, blogs and travel videos; enjoy planning trips as much as taking them; sometimes travel spontaneously or at short notice.
-      - name: Accommodation
-        text: Flexible depending on destination and budget, but nothing too extreme; a reasonable balance of comfort, quality and affordability.
-      - name: What matters
-        text: Relaxation; independence and exploring at my own pace; quality time with friends or family; photography and memories; food and cafés; scenery; local culture and lifestyle; shopping, markets and independent boutiques.
-    favourites:
-      - name: Wishlist
-        text: South Korea, Japan, New York City, California, Paris, Bali, Vietnam and Thailand.
-      - name: Favourite back home
-        text: Yelagiri, Tamil Nadu.
-      - name: Hotel
-        text: Zeenath Taj Gardens.
-    references:
-      - Exploring places at my own pace
-      - Discovering cafés and local food
-      - Scenic and photographic experiences
-      - Experiencing local everyday life
-      - A balance of planning and spontaneity
+  groups:
+    - name: genre
+      items:
+        - Nature, mountains and landscapes
+        - Beaches and coastal destinations
+        - Countryside and small towns
+        - Road trips and scenic drives
+        - Travelling with friends or family
+        - Solo travel
+        - Weekend getaways and short trips
+        - Longer international trips
+        - Exploring local neighbourhoods and everyday life
+        - Slow travel and relaxed exploration
+        - Cities and urban environments
+    - name: type
+      items:
+        - Walking around and discovering places without a strict itinerary
+        - Scenic views and nature
+        - Relaxing at beaches, lakes and scenic locations
+        - Beautiful hotels and accommodation
+        - Bookstores, markets and independent shops
+        - Local events, festivals and performances
+        - Spontaneous day trips
+        - Experiencing everyday life in a different place
+    - name: regions
+      items:
+        - South India
+        - North America
+        - Western Europe
+        - Southeast Asia
+    - name: destinations
+      items:
+        - Coastal towns and islands
+        - Mountain villages and alpine regions
+        - Modern metropolitan cities
+        - Quiet countryside destinations
+        - Lakeside towns
+    - name: planning
+      items:
+        - I plan main activities but leave room for spontaneity
+        - Prefer flexible trips
+        - Research cafés, restaurants, local food and accommodation
+        - Save recommendations from social media, blogs and travel videos
+        - Enjoy planning trips as much as taking them
+        - Sometimes travel spontaneously or at short notice
+    - name: accommodation
+      items:
+        - Flexible depending on destination and budget, but nothing too extreme
+        - A reasonable balance of comfort, quality and affordability
+    - name: what matters
+      items:
+        - Relaxation
+        - Independence and exploring at my own pace
+        - Quality time with friends or family
+        - Photography and memories
+        - Food and cafés
+        - Scenery
+        - Local culture and lifestyle
+        - Shopping, markets and independent boutiques
+    - name: wishlist
+      items:
+        - South Korea
+        - Japan
+        - New York City
+        - California
+        - Paris
+        - Bali
+        - Vietnam
+        - Thailand
+    - name: favourite back home
+      items:
+        - Yelagiri, Tamil Nadu
+    - name: hotel
+      items:
+        - Zeenath Taj Gardens
+    - name: personal references
+      items:
+        - Exploring places at my own pace
+        - Discovering cafés and local food
+        - Scenic and photographic experiences
+        - Experiencing local everyday life
+        - A balance of planning and spontaneity
   photos:
     - file: ''
       title: ''
@@ -942,40 +1025,69 @@
   line: what i make with my hands
   kind: make
   object: pcb
-  about:
-    genre:
-      - Scrapbooking and journaling
-      - Paper crafts, collage and stationery
-      - Digital art and graphic design
-      - Personalising everyday objects
-    type:
-      - Digital and physical projects
-    specifications:
-      - text: I prefer experimenting and figuring things out myself; collect inspiration from Pinterest, Instagram and other platforms; enjoy making things from scratch; make things mainly for myself; alternate between digital and physical projects.
-      - name: Inspirations
-        text: Pinterest moodboards; Instagram and creative accounts; fashion, magazines and editorial design; vintage objects and nostalgic aesthetics; stationery, paper textures and printed materials; films, music and pop culture; random ideas and spontaneous inspiration.
-      - name: Tools
-        text: Canva; Pinterest; physical notebooks and journals; scrapbooking supplies and stationery; scissors, glue and paper-cutting tools.
-      - name: Creations
-        text: Personal scrapbooks and memory books; aesthetic journals and journal spreads; photo collages and moodboards; travel journals; digital posters and graphic compositions; decorative pages with photographs, stickers and ephemera; digital wallpapers and phone backgrounds; magazine- and editorial-inspired layouts.
-    favourites:
-      - Scrapbooking and memory books
-      - Journaling and stationery
-      - Photo collages
-      - Magazine-inspired layouts
-      - Digital posters and graphic compositions
-      - Travel journals and personal archives
-    references:
-      - A creative outlet and way to express myself
-      - Preserving memories and experiences
-      - Making everyday objects feel personal
-      - Relaxing and unwinding
-      - Exploring creativity without rules
-      - Documenting different phases of life
-      - Turning inspiration into something tangible
-      - Combining digital creativity with hands-on work
-      - Experimenting and learning new skills
-      - Something I enjoy doing purely for myself
+  statement: I prefer experimenting and figuring things out myself.
+  groups:
+    - name: genre
+      items:
+        - Scrapbooking and journaling
+        - Paper crafts, collage and stationery
+        - Digital art and graphic design
+        - Personalising everyday objects
+    - name: type
+      items:
+        - Digital and physical projects
+    - name: how i work
+      items:
+        - Collect inspiration from Pinterest, Instagram and other platforms
+        - Enjoy making things from scratch
+        - Make things mainly for myself
+        - Alternate between digital and physical projects
+    - name: inspirations
+      items:
+        - Pinterest moodboards
+        - Instagram and creative accounts
+        - Fashion, magazines and editorial design
+        - Vintage objects and nostalgic aesthetics
+        - Stationery, paper textures and printed materials
+        - Films, music and pop culture
+        - Random ideas and spontaneous inspiration
+    - name: tools
+      items:
+        - Canva
+        - Pinterest
+        - Physical notebooks and journals
+        - Scrapbooking supplies and stationery
+        - Scissors, glue and paper-cutting tools
+    - name: creations
+      items:
+        - Personal scrapbooks and memory books
+        - Aesthetic journals and journal spreads
+        - Photo collages and moodboards
+        - Travel journals
+        - Digital posters and graphic compositions
+        - Decorative pages with photographs, stickers and ephemera
+        - Digital wallpapers and phone backgrounds
+        - Magazine- and editorial-inspired layouts
+    - name: favourites
+      items:
+        - Scrapbooking and memory books
+        - Journaling and stationery
+        - Photo collages
+        - Magazine-inspired layouts
+        - Digital posters and graphic compositions
+        - Travel journals and personal archives
+    - name: personal references
+      items:
+        - A creative outlet and way to express myself
+        - Preserving memories and experiences
+        - Making everyday objects feel personal
+        - Relaxing and unwinding
+        - Exploring creativity without rules
+        - Documenting different phases of life
+        - Turning inspiration into something tangible
+        - Combining digital creativity with hands-on work
+        - Experimenting and learning new skills
+        - Something I enjoy doing purely for myself
   photos:
     - file: ''
       title: ''
@@ -1000,11 +1112,12 @@
   line: the rest of it
   kind: other
   object: phone
-  about:
-    favourites:
-      - Cafés and independent spaces
-      - Stationery, notebooks and printed materials
-      - Visual culture, fashion editorials and graphic design
+  groups:
+    - name: favourites
+      items:
+        - Cafés and independent spaces
+        - Stationery, notebooks and printed materials
+        - Visual culture, fashion editorials and graphic design
   photos:
     - file: ''
       title: ''

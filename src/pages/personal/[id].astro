@@ -1,5 +1,6 @@
 ---
 import Share from '../../components/Share.astro';
+import About from '../../components/About.astro';
 import Fashion from '../../components/Fashion.astro';
 import '../../styles.personal.css';
 import fs from 'node:fs';
@@ -30,11 +31,8 @@ const tilt = [-3, 2, -1.5, 2.5, -2, 1.5];
     <h1 class="brat" style={`--n:${h.name.length}`}>{h.name}</h1>
     <img src={pic(obj[h.object] ?? h.object)} alt="" />
   </header>
-  {h.labels ? <Fashion h={h} /> : <dl class:list={['spec', { only: Object.keys(h.about).length === 1 }]}>{Object.entries(h.about).map(([k, v]: any) => <div class={k}><dt>{k === 'references' ? 'personal references' : k}</dt>{
-    k === 'favourites' && h.lists ? <dd class="jump">{h.lists.map((l: any) => <a href={`#${slug(l.name)}`}>{l.name}</a>)}</dd>
-    : !v?.length ? <dd class="none">to come</dd>
-    : v[0].text ? <dd class="notes">{v.map((x: any) => <p>{x.name && <b>{x.name}</b>}{x.text}</p>)}</dd>
-    : <dd><ul>{v.map((x: string) => <li>{x}</li>)}</ul></dd>}</div>)}</dl>}
+  {h.labels && <Fashion h={h} />}
+  <About h={h} jump={(h.lists || []).map((l: any) => [slug(l.name), l.name])} />
   {h.lists?.map((l: any) => <section class:list={['fav', { wall: !l.items[0].by && !l.rows, long: l.items.length > 40 }]} id={slug(l.name)}>
     <h2 class="brat" style={`--l:${l.name.length}`}>{l.name}</h2>
     <ul>{l.items.map((x: any) => <li>{x.title}{x.by && <span>{x.by}</span>}</li>)}</ul>
@@ -55,10 +53,6 @@ const tilt = [-3, 2, -1.5, 2.5, -2, 1.5];
   .head { position: relative; padding: 0 2.4vw; min-height: 34vw; } .head h1 { font-size: min(33vw, calc(205vw / var(--n))); line-height: .95; filter: blur(.3vw); padding-bottom: .1em; white-space: nowrap; }
   .head img { position: absolute; right: 5vw; top: 5vw; width: 33vw; filter: drop-shadow(0 1.4vw 1.4vw rgba(40, 0, 24, .5)); } .head.phone img { width: 21vw; top: 3vw; } .head.player img { width: 26vw; top: 1vw; } .head.star img { width: 26vw; } .head.disc img { width: 29vw; } .head.pcb img { width: 40vw; right: 2vw; }
   @media (min-width: 761px) { .head.books h1 { font-size: 27vw; } .head.star.long img { width: 19vw; top: 17vw; right: 3vw; }  .head.long { min-height: 49vw; } .head.long img { top: calc(min(33vw, 205vw / var(--n)) * .82); } }
-  .spec { margin: 7vw 2.4vw 0; border-top: 3px solid; } .spec div { display: grid; grid-template-columns: 34% 1fr; border-bottom: 3px solid; padding: 10px 0 12px; align-items: baseline; } .spec dt { font-size: 21px; } .spec dd { font-size: clamp(28px, 3.6vw, 56px); line-height: 1; letter-spacing: -.035em; } .spec .none { opacity: .5; }
-  /* the real answers are long: lists get smaller type than one-word answers */
-  .spec ul, .spec .notes { font-size: clamp(20px, 1.7vw, 27px); line-height: 1.25; letter-spacing: -.015em; } .spec ul { columns: 2; column-gap: 3vw; } .spec li { break-inside: avoid; padding-bottom: .42em; } .spec .genre ul, .spec.only ul { columns: 1; font-size: clamp(27px, 3.1vw, 48px); line-height: 1.02; letter-spacing: -.035em; } .spec .genre li, .only li { padding-bottom: .16em; }
-  .notes { max-width: 40em; } .notes p + p { margin-top: .8em; } .notes b { display: block; font-weight: 500; font-size: 1.35em; line-height: 1.1; letter-spacing: -.035em; } .jump { display: flex; flex-wrap: wrap; gap: 4px 1em; } .jump a { text-decoration-thickness: 3px; text-underline-offset: .12em; }
   .fav { scroll-margin-top: 10px; } h2.brat + ul { list-style: none; } .fav h2.brat { font-size: min(13vw, calc(170vw / var(--l, 12))); } .fav ul { margin: 3vw 2.4vw 0; columns: 3; column-gap: 3vw; font-size: clamp(20px, 1.6vw, 25px); line-height: 1.15; letter-spacing: -.015em; } .fav li { break-inside: avoid; padding: 8px 0 9px; border-top: 2px solid; } .fav li span { display: block; font-size: .82em; } .long ul { columns: 4; } .long li, .fav:not(.wall) li { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; } .fav:not(.wall) li span { text-align: right; flex: none; max-width: 45%; }
   .wall ul { columns: 1; font-size: clamp(30px, 4.6vw, 76px); line-height: 1; letter-spacing: -.045em; } .wall li { display: inline; border: 0; padding: 0; } .wall li:not(:last-child)::after { content: ", "; }
   h2.brat { font-size: 13vw; margin: 9vw 2.4vw 0; filter: blur(.12vw); line-height: .95; } .how { margin: 1.6vw 2.6vw 0; font-size: 21px; }
@@ -67,5 +61,5 @@ const tilt = [-3, 2, -1.5, 2.5, -2, 1.5];
   .front, .back { display: block; backface-visibility: hidden; background: #fbf4f7; padding: .8vw; box-shadow: 0 .8vw 1.4vw rgba(40, 0, 24, .4); } .front img { width: 100%; aspect-ratio: 4/3; object-fit: cover; } .back { position: absolute; inset: 0; transform: rotateY(180deg); color: #14020c; font: 400 max(14px, 1.25vw)/1.45 'Special Elite', monospace; text-align: left; padding: 2vw; } .back b { display: block; font-weight: 400; font-size: 1.4em; line-height: 1.1; margin-bottom: .6em; }
   .tp { position: absolute; width: 38%; left: 31%; top: -1.6vw; transform: rotate(-3deg); pointer-events: none; }
   .pn { display: grid; grid-template-columns: 1fr 1fr; border-top: 3px solid; margin-top: 7vw; } .pn a { padding: 20px 2.4vw 34px; text-decoration: none; overflow: hidden; } .pn a + a { border-left: 3px solid; } .pn b { display: block; font-size: clamp(30px, 5.4vw, 88px); line-height: 1; } .pn a:hover { background: var(--ink); color: var(--pink); } .dark .pn a:hover { background: var(--pink); color: var(--ink); }
-  @media (max-width: 760px) { .head h1 { font-size: min(44vw, calc(228vw / var(--n))); } .head { display: flex; flex-direction: column; padding: 0 5vw; } .head img, .head[class] img { position: static; width: 74vw; align-self: flex-end; margin-top: 8px; } .head.phone img, .head.player img { width: 56vw; } .spec { margin: 40px 5vw 0; } .spec div { grid-template-columns: 1fr; gap: 6px; } .spec ul, .fav ul { columns: 1; } .fav ul { margin: 26px 5vw 0; } .fav h2.brat { font-size: min(24vw, calc(205vw / var(--l, 12))); } h2.brat { font-size: 24vw; margin: 60px 5vw 0; } .how { margin-inline: 5vw; } .photos { grid-template-columns: 1fr; gap: 46px; padding: 40px 7vw; } .photos li { translate: none !important; } .front { padding: 9px; } .back { padding: 22px; font-size: 17px; } .tp { top: -14px; } }
+  @media (max-width: 760px) { .head h1 { font-size: min(44vw, calc(228vw / var(--n))); } .head { display: flex; flex-direction: column; padding: 0 5vw; } .head img, .head[class] img { position: static; width: 74vw; align-self: flex-end; margin-top: 8px; } .head.phone img, .head.player img { width: 56vw; } .fav ul { columns: 1; } .fav ul { margin: 26px 5vw 0; } .fav h2.brat { font-size: min(24vw, calc(205vw / var(--l, 12))); } h2.brat { font-size: 24vw; margin: 60px 5vw 0; } .how { margin-inline: 5vw; } .photos { grid-template-columns: 1fr; gap: 46px; padding: 40px 7vw; } .photos li { translate: none !important; } .front { padding: 9px; } .back { padding: 22px; font-size: 17px; } .tp { top: -14px; } }
 </style>
