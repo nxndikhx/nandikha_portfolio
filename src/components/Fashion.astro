@@ -1,0 +1,41 @@
+---
+// The Fashion page: brands as sewn-in clothing labels. Words live in src/content/hobbies.yaml
+const { h } = Astro.props;
+const site = (u: string) => new URL(u).hostname.replace('www.', '');
+const face: any = { Prada: 'instrument', 'Massimo Dutti': 'standard', 'Marks and Spencer': 'standard', 'H&M': 'narrow' };
+---
+<div class="wear">
+  <ul class="labels" aria-label="Favourite brands">{h.labels.map((l: any) => <li><a href={l.url} target="_blank" rel="noopener" class={face[l.name] || 'tight'} style={`--n:${l.name.length}`}><b>{l.name}</b><span>{site(l.url)}</span></a></li>)}</ul>
+  <div class="care">
+    <h2>people</h2><ul>{h.people.map((p: any) => <li>{p.name}{p.from && <small>{p.from}</small>}</li>)}</ul>
+    <h2>looks</h2><ul>{h.looks.map((x: string) => <li>{x}</li>)}</ul>
+  </div>
+</div>
+<p class="say">{h.statement}</p>
+<div class="groups">{h.groups.map((g: any) => <section><h2>{g.name}</h2><ul>{g.items.map((x: string) => <li>{x}</li>)}</ul></section>)}</div>
+<style>
+  @font-face { font-family: 'Inter Tight'; src: url('../fonts/inter-tight-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'Instrument Serif'; src: url('../fonts/instrument-serif-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Old Standard TT'; src: url('../fonts/old-standard-tt-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+  .wear { --thread: #ff2ea1; --lift: 0 2px 0 rgba(20, 2, 12, .16), 0 1.1vw 1.8vw rgba(70, 0, 42, .34); display: grid; grid-template-columns: 1fr clamp(250px, 24vw, 370px); gap: 3.4vw; padding: 4vw 3.4vw 0; align-items: start; }
+  .labels { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.4vw 1.6vw; padding-top: 1vw; }
+  .labels li:nth-child(1) { transform: rotate(-3deg); } .labels li:nth-child(2) { transform: translateY(1.6vw) rotate(3deg); } .labels li:nth-child(3) { transform: translateX(1vw) rotate(2deg); } .labels li:nth-child(4) { transform: translate(-1.4vw, 1vw) rotate(-3.5deg); z-index: 1; } .labels li:nth-child(5) { transform: rotate(-1.5deg); } .labels li:nth-child(6) { transform: translateY(1.2vw) rotate(2deg); }
+  .labels a { --c: #fff; --t: #14020c; position: relative; container-type: inline-size; display: grid; place-content: center; justify-items: center; gap: .7vw; height: 16.5vw; min-height: 128px; padding: 0 9%; text-decoration: none; color: var(--t); background: repeating-linear-gradient(90deg, transparent 0 2px, rgba(0, 0, 0, .045) 2px 4px), repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, .06) 2px 3px), var(--c); box-shadow: var(--lift); transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+  .labels a::before, .labels a::after { content: ""; position: absolute; top: 10px; bottom: 10px; border-left: 4px dashed var(--thread); } .labels a::before { left: 12px; } .labels a::after { right: 12px; }
+  .labels li:nth-child(2) a, .labels li:nth-child(5) a { --c: #14020c; --t: #ffd9ee; } .labels li:nth-child(3) a { --c: #ffd9ee; }
+  .labels a:is(:hover, :focus-visible) { transform: scale(1.05); } .labels li:has(a:is(:hover, :focus-visible)) { z-index: 3; }
+  .labels b { font-weight: inherit; font-size: min(22cqw, calc(156cqw / var(--n))); line-height: 1; white-space: nowrap; } .tight { font-family: 'Inter Tight', sans-serif; font-weight: 600; letter-spacing: -.045em; } .instrument { font-family: 'Instrument Serif', serif; letter-spacing: -.03em; } .standard { font-family: 'Old Standard TT', serif; letter-spacing: -.03em; } .narrow { letter-spacing: -.045em; }
+  .labels span { font: 500 clamp(18px, 1.5vw, 23px)/1.2 'Archivo Narrow', sans-serif; letter-spacing: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  h2 { font: 500 clamp(30px, 2.7vw, 42px)/1 'Archivo Narrow', sans-serif; letter-spacing: -.035em; }
+  .care { position: relative; transform: rotate(1.5deg); background: repeating-linear-gradient(90deg, transparent 0 2px, rgba(0, 0, 0, .03) 2px 4px), #fdf8fb; box-shadow: var(--lift); padding: 50px 26px 34px; font-size: 21px; line-height: 1.2; } .care::before { content: ""; position: absolute; left: 14px; right: 14px; top: 16px; border-top: 4px dashed var(--thread); }
+  .care ul { margin: 12px 0 34px; border-top: 2px solid; } .care ul:last-child { margin-bottom: 0; } .care li { padding: 9px 0 10px; border-bottom: 1px solid; } small { display: block; font-size: 17px; }
+  .say { font-size: clamp(30px, 4.1vw, 66px); line-height: 1.04; letter-spacing: -.04em; padding: 0 3.4vw; margin-top: 8vw; max-width: 21em; text-wrap: pretty; }
+  .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5vw 3vw; padding: 0 3.4vw; margin-top: 6vw; } .groups ul { margin-top: 14px; border-top: 3px solid; font-size: 20px; line-height: 1.22; } .groups li { padding: 8px 0 9px; border-bottom: 1px solid; }
+  @media (min-width: 761px) { .labels { margin-top: -15vw; position: relative; z-index: 2; } }
+  @media (max-width: 1023px) { .groups { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 760px) {
+    .wear { grid-template-columns: 1fr; padding: 34px 6vw 0; gap: 56px; } .labels { grid-template-columns: 1fr; gap: 20px; padding: 0; } .labels li:nth-child(n) { transform: rotate(var(--r, -1.6deg)); } .labels li:nth-child(even) { --r: 1.6deg; width: 90%; justify-self: end; } .labels li:nth-child(odd) { width: 92%; }
+    .labels a { height: 34vw; gap: 8px; } .labels b { font-size: min(18cqw, calc(156cqw / var(--n))); } .labels span { font-size: 19px; }
+    .care { width: 88%; justify-self: center; } .say { padding: 0 5vw; margin-top: 70px; } .groups { grid-template-columns: 1fr; gap: 44px; padding: 0 5vw; margin-top: 60px; }
+  }
+</style>

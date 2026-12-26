@@ -1,5 +1,6 @@
 ---
 import Share from '../../components/Share.astro';
+import Fashion from '../../components/Fashion.astro';
 import '../../styles.personal.css';
 import fs from 'node:fs';
 import { load } from 'js-yaml';
@@ -29,11 +30,11 @@ const tilt = [-3, 2, -1.5, 2.5, -2, 1.5];
     <h1 class="brat" style={`--n:${h.name.length}`}>{h.name}</h1>
     <img src={pic(obj[h.object] ?? h.object)} alt="" />
   </header>
-  <dl class:list={['spec', { only: Object.keys(h.about).length === 1 }]}>{Object.entries(h.about).map(([k, v]: any) => <div class={k}><dt>{k === 'references' ? 'personal references' : k}</dt>{
+  {h.labels ? <Fashion h={h} /> : <dl class:list={['spec', { only: Object.keys(h.about).length === 1 }]}>{Object.entries(h.about).map(([k, v]: any) => <div class={k}><dt>{k === 'references' ? 'personal references' : k}</dt>{
     k === 'favourites' && h.lists ? <dd class="jump">{h.lists.map((l: any) => <a href={`#${slug(l.name)}`}>{l.name}</a>)}</dd>
     : !v?.length ? <dd class="none">to come</dd>
     : v[0].text ? <dd class="notes">{v.map((x: any) => <p>{x.name && <b>{x.name}</b>}{x.text}</p>)}</dd>
-    : <dd><ul>{v.map((x: string) => <li>{x}</li>)}</ul></dd>}</div>)}</dl>
+    : <dd><ul>{v.map((x: string) => <li>{x}</li>)}</ul></dd>}</div>)}</dl>}
   {h.lists?.map((l: any) => <section class:list={['fav', { wall: !l.items[0].by && !l.rows, long: l.items.length > 40 }]} id={slug(l.name)}>
     <h2 class="brat" style={`--l:${l.name.length}`}>{l.name}</h2>
     <ul>{l.items.map((x: any) => <li>{x.title}{x.by && <span>{x.by}</span>}</li>)}</ul>

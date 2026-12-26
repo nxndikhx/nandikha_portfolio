@@ -608,55 +608,103 @@
   line: what i wear
   kind: wear
   object: star
-  about:
-    genre:
-      - Everyday personal style and dressing
-      - Sarees and ethnic wear
-      - Indian fashion and traditional clothing
-      - Minimalism and understated dressing
-      - Accessories, bags, shoes and jewellery
-      - Sustainable and ethical fashion
-      - Celebrity and archival fashion
-    type:
-      - Putting together outfits and styling myself
-      - Creating moodboards and saving outfit inspiration
-      - Collecting fashion references
-      - Customising, altering and styling existing clothes
-      - Observing fashion
-      - Learning about fabrics, garment construction and craftsmanship
-    specifications:
-      - text: I like keeping things uncomplicated and matching them to my own personal aesthetic and style, no matter where the inspiration comes from.
-      - name: Aesthetic
-        text: 90s minimalism; classic and timeless dressing; contemporary minimalism; understated elegance; editorial and model-off-duty style; casual and effortless dressing; modern Indian minimalism; traditional Indian elegance; modern ethnic wear; soft, understated luxury.
-      - name: Influences
-        text: Personal aesthetic; weather and season; comfort and practicality; occasion; mood; celebrity and model references; cultural identity; colours; silhouettes; fit; fabric; texture and quality.
-      - name: Clothing
-        text: Tops, shirts and blouses; trousers, jeans and tailored pants; skirts and dresses; sarees and blouses; kurtas and kurta sets; blazers, jackets and outerwear; everyday basics; formal and occasion wear; shoes; bags; accessories; jewellery and watches.
-    favourites:
-      - Carolyn Bessette-Kennedy
-      - Hailey Bieber
-      - Charlotte York (Sex and the City)
-      - Audrey Hepburn
-      - Princess Diana
-      - Calvin Klein
-      - COS
-      - Massimo Dutti
-      - Prada
-      - 90s Calvin Klein campaigns
-      - 90s minimalist fashion editorials
-      - contemporary model-off-duty looks
-      - modern Indian minimalism
-    references:
-      - Fashion as personal expression and identity
-      - Developing and understanding my own aesthetic
-      - Documenting outfits and everyday style
-      - Finding beauty in simplicity and thoughtful details
-      - Appreciating timeless pieces over short-lived trends
-      - Experimenting with styling
-      - Fashion as an art form and visual culture
-      - Appreciating craftsmanship, fabrics and garment construction
-      - Fashion as something enjoyable rather than complicated
-      - Building a wardrobe that reflects my personality
+  about: {}
+  statement: I like keeping things uncomplicated and matching them to my own personal aesthetic and style, no matter where the inspiration comes from.
+  labels:
+    - name: Calvin Klein
+      url: https://www.calvinklein.com
+    - name: COS
+      url: https://www.cos.com
+    - name: Massimo Dutti
+      url: https://www.massimodutti.com
+    - name: Prada
+      url: https://www.prada.com
+    - name: H&M
+      url: https://www.hm.com
+    - name: Marks and Spencer
+      url: https://www.marksandspencer.com
+  people:
+    - name: Carolyn Bessette-Kennedy
+    - name: Hailey Bieber
+    - name: Charlotte York
+      from: Sex and the City
+    - name: Audrey Hepburn
+    - name: Princess Diana
+  looks:
+    - 90s Calvin Klein campaigns
+    - 90s minimalist fashion editorials
+    - Contemporary model-off-duty looks
+    - Modern Indian minimalism
+  groups:
+    - name: aesthetic
+      items:
+        - 90s minimalism
+        - Classic and timeless dressing
+        - Contemporary minimalism
+        - Understated elegance
+        - Editorial and model-off-duty style
+        - Casual and effortless dressing
+        - Modern Indian minimalism
+        - Traditional Indian elegance
+        - Modern ethnic wear
+        - Soft, understated luxury
+    - name: clothing
+      items:
+        - Tops, shirts and blouses
+        - Trousers, jeans and tailored pants
+        - Skirts and dresses
+        - Sarees and blouses
+        - Kurtas and kurta sets
+        - Blazers, jackets and outerwear
+        - Everyday basics
+        - Formal and occasion wear
+        - Shoes
+        - Bags
+        - Accessories
+        - Jewellery and watches
+    - name: influences
+      items:
+        - Personal aesthetic
+        - Weather and season
+        - Comfort and practicality
+        - Occasion
+        - Mood
+        - Celebrity and model references
+        - Cultural identity
+        - Colours
+        - Silhouettes
+        - Fit
+        - Fabric
+        - Texture and quality
+    - name: genre
+      items:
+        - Everyday personal style and dressing
+        - Sarees and ethnic wear
+        - Indian fashion and traditional clothing
+        - Minimalism and understated dressing
+        - Accessories, bags, shoes and jewellery
+        - Sustainable and ethical fashion
+        - Celebrity and archival fashion
+    - name: type
+      items:
+        - Putting together outfits and styling myself
+        - Creating moodboards and saving outfit inspiration
+        - Collecting fashion references
+        - Customising, altering and styling existing clothes
+        - Observing fashion
+        - Learning about fabrics, garment construction and craftsmanship
+    - name: personal references
+      items:
+        - Fashion as personal expression and identity
+        - Developing and understanding my own aesthetic
+        - Documenting outfits and everyday style
+        - Finding beauty in simplicity and thoughtful details
+        - Appreciating timeless pieces over short-lived trends
+        - Experimenting with styling
+        - Fashion as an art form and visual culture
+        - Appreciating craftsmanship, fabrics and garment construction
+        - Fashion as something enjoyable rather than complicated
+        - Building a wardrobe that reflects my personality
   photos:
     - file: ''
       title: ''
