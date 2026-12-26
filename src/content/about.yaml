@@ -1,6 +1,6 @@
 # All the text on the About me page.
 # To add a clickable note inside a sentence, write [[words people see|the note that opens]].
-standfirst: From Chennai to Sankt Augustin, by way of parking lots, log files and a lot of writing.
+standfirst: From Chennai to Germany, by way of parking lots, log files and a lot of writing.
 photo: "nandikha.jpg"   # put a photo in public/photos/ and write its file name here, for example me.jpg
 
 story:
