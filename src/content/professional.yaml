@@ -10,7 +10,7 @@ projects:
   - id: parking
     short: Smart parking
     dates: Jan to May 2025
-    title: A quantum machine learning-based smart parking solution with optimised slot allocation and YOLOv11v2 + OCR licence plate detection
+    title: Smart parking with computer vision and quantum RL
     tag: B.Tech thesis, patent published
     points:
       - A computer vision pipeline finds the vehicle with YOLOv11v2, then reads its licence plate with optical character recognition.
@@ -30,7 +30,7 @@ projects:
     points:
       - A reinforcement learning framework, using Proximal Policy Optimization, that personalises IVF treatment protocols.
       - The models use patient biomarkers such as AMH, BMI, age and hormone levels to plan dosage schedules and predict the chance of a successful cycle.
-      - In simulated patient cohorts, it predicted cycle success more accurately than baseline machine learning models.
+      - Tested on simulated patient cohorts.
     link: [Code on GitHub, "https://github.com/nxndikhx/Data-Driven-Optimization-of-IVF-Treatment-Protocols-A-Machine-Learning-Approach"]
   - id: smartalk
     short: Smartalk
@@ -39,13 +39,13 @@ projects:
     tag: Built at NIC, Chennai
     points:
       - Answers support questions by finding the right documents first, then passing them to a large language model.
-      - I designed the semantic retrieval pipeline, with HNSW indexing and cosine similarity, to improve query accuracy.
-      - Connecting the language model to live vector database search cut latency and made answers more relevant.
+      - I designed the semantic retrieval pipeline, with HNSW indexing and cosine similarity.
+      - I connected the language model to live vector database search.
 
 work:
   - dates: Feb to Apr 2026
     place: Tata Consultancy Services
-    role: Assistant Systems Engineer, Trainee (Grade Y)
+    role: Assistant Systems Engineer, Trainee
     points: ["Software and web application development with Java and Spring Boot."]
   - dates: Jan to Jun 2025
     place: NIC, Chennai
@@ -57,15 +57,12 @@ work:
     points:
       - Installed and configured Fluentd, Prometheus and Grafana for monitoring and visualisation.
       - Analysed LDAP logs with Python and SQL to find anomalies.
-      - Internship certified by Prof. G. Phanikumar.
 
 education:
   - [Since Sep 2026, MSc Autonomous Systems, "Hochschule Bonn-Rhein-Sieg, Sankt Augustin", ""]
-  - [2021 to 2025, "B.Tech Computer Science and Engineering", "SRM Institute of Science & Technology, Vadapalani", "8.63"]
+  - [2021 to 2025, "B.Tech Computer Science and Engineering", "SRM Institute of Science & Technology, Vadapalani", "8.63/10"]
   - [2024, Data Science and Generative AI, NIIT, ""]
   - [2024, Python for Data Science, NPTEL, ""]
-  - [2020 to 2021, Higher Secondary Certificate, "Alagappa Matriculation Higher Secondary School", "83.23%"]
-  - [2018 to 2019, Secondary School Certificate, SPDH Sindhi Model SS School, "78.2%"]
 
 publication:
   title: Development of Gallium Silicon Titanium Alloys for Dental Implants
@@ -89,6 +86,8 @@ leadership:
 skills:
   - group: Languages
     items: [[Python, "IIT Madras log analysis, and teaching"], [Java, Tata Consultancy Services], [C, Tutored juniors in it], [C++, ""], [SQL, IIT Madras log analysis]]
+  - group: Robotics
+    items: [[ROS 2 (coursework), ""]]
   - group: Machine learning
     items: [[PyTorch, ""], [TensorFlow, ""], [Keras, ""], [scikit-learn, ""], [pandas, Taught it at SRM], [NumPy, Taught it at SRM], [Matplotlib, ""], [YOLO, Smart parking], ["OCR (Tesseract, Pillow)", Smart parking], [Quantum algorithms, Smart parking]]
   - group: Data and search
