@@ -1,0 +1,84 @@
+# All the text in the CV (the PDF and the /cv/ page). The Professional page has its own file, professional.yaml.
+# After a change, make a new PDF: see the note at the top of src/pages/cv.astro
+intro: Master’s student in Autonomous Systems, with internships in applied ML and data analytics. I’m looking for an internship in computer vision, robot learning or assistive robotics.
+
+projects:
+  - id: parking
+    dates: Jan to May 2025
+    title: Smart parking with computer vision and quantum RL
+    tag: B.Tech thesis, patent published
+    points:
+      - A computer vision pipeline finds the vehicle with YOLOv11v2, then reads its licence plate with optical character recognition.
+      - Quantum reinforcement learning chooses which slot each car should take.
+      - The prototype shows how hybrid quantum and classical AI could run smart infrastructure.
+    results:
+      - ["97.7%", detection accuracy]
+      - ["87.5%", recall]
+      - ["88%", mAP@0.5]
+      - ["3.2%", slots misallocated]
+      - [">15%", better use of space than classical RL baselines]
+  - id: ivf
+    dates: Jun to Nov 2024
+    title: Data-driven optimisation of IVF treatment protocols, a machine learning approach
+    tag: Research prototype
+    points:
+      - A reinforcement learning framework, using Proximal Policy Optimization, that personalises IVF treatment protocols.
+      - The models use patient biomarkers such as AMH, BMI, age and hormone levels to plan dosage schedules and predict the chance of a successful cycle.
+      - Tested on simulated patient cohorts.
+    link: [Code on GitHub, "https://github.com/nxndikhx/Data-Driven-Optimization-of-IVF-Treatment-Protocols-A-Machine-Learning-Approach"]
+
+work:
+  - dates: Feb to Apr 2026
+    place: Tata Consultancy Services
+    role: Assistant Systems Engineer, Trainee
+    points: ["Software and web application development with Java and Spring Boot."]
+  - dates: Jan to Jun 2025
+    place: NIC, Chennai
+    role: Data Science and ML Intern
+    points:
+      - Built Smartalk, an AI customer support platform using retrieval-augmented generation and vector databases.
+      - Designed the semantic retrieval pipeline, with HNSW indexing and cosine similarity.
+      - Connected the language model to live vector database search.
+  - dates: Aug to Nov 2024
+    place: IIT Madras
+    role: Data Analytics Intern, Centre for Computing Resources
+    points:
+      - Installed and configured Fluentd, Prometheus and Grafana for monitoring and visualisation.
+      - Analysed LDAP logs with Python and SQL to find anomalies.
+
+education:
+  - [Since Sep 2026, MSc Autonomous Systems, "Hochschule Bonn-Rhein-Sieg, Sankt Augustin", ""]
+  - [2021 to 2025, "B.Tech Computer Science and Engineering", "SRM Institute of Science & Technology, Vadapalani", "8.63/10"]
+  - [2024, Data Science and Generative AI, NIIT, ""]
+  - [2024, Python for Data Science, NPTEL, ""]
+
+publication:
+  title: Development of Gallium Silicon Titanium Alloys for Dental Implants
+  where: "In Human Teeth – From Function to Esthetics, IntechOpen, 2022"
+  authors: Tharanikumar S., Krithika C., Nandikha T.
+  url: https://www.intechopen.com/chapters/85172
+
+leadership:
+  - org: Association of Computer Science Engineers club
+    roles: [["Head of Content", "2024 to 2025"], ["Joint Head of Creative Content", "2023 to 2024"]]
+    text: Led campaigns, write-ups and publications for workshops and hackathons, and mentored junior members.
+  - org: SRM Vadapalani Model United Nations
+    roles: [["USG of Content", "2024 to 2025"], ["Co-USG of Content", "2023 to 2024"]]
+    text: Created background guides, delegate materials and research documents for committees.
+  - org: Teaching at SRM Vadapalani
+    roles: [["Data Science tutor", "Feb to Apr 2024"], ["C programming tutor", "Oct to Dec 2022"]]
+    text: Wrote and taught a month-long course on Python, pandas and NumPy, and coached juniors through C labs and exams.
+
+skills:
+  - group: Languages
+    items: [[Python, "IIT Madras log analysis, and teaching"], [Java, Tata Consultancy Services], [C, Tutored juniors in it], [C++, ""], [SQL, IIT Madras log analysis]]
+  - group: Robotics
+    items: [[ROS 2 (coursework), ""]]
+  - group: Machine learning
+    items: [[PyTorch, ""], [TensorFlow, ""], [Keras, ""], [scikit-learn, ""], [pandas, Taught it at SRM], [NumPy, Taught it at SRM], [Matplotlib, ""], [YOLO, Smart parking], ["OCR (Tesseract, Pillow)", Smart parking], [Quantum algorithms, Smart parking]]
+  - group: Data and search
+    items: [[MySQL, ""], [PostgreSQL, ""], [Milvus, ""], [Pinecone, ""], [LDAP, IIT Madras log analysis]]
+  - group: Building and running
+    items: [[Spring Boot, Tata Consultancy Services], [Docker, ""], [Git, ""], [GitHub, ""], [GitLab, ""], [Linux, ""], [Fluentd, IIT Madras monitoring], [Prometheus, IIT Madras monitoring], [Grafana, IIT Madras monitoring], [Elastic, ""], [Kibana, ""]]
+  - group: Spoken
+    items: [[Tamil, Mother tongue], [English, C1 to C2], [German, A1]]
