@@ -39,17 +39,22 @@ work:
     place: Tata Consultancy Services
     role: Assistant Systems Engineer, Trainee (Grade Y)
     points: ["Developed software and web applications with Java and Spring Boot.", "Worked on web pages with HTML, CSS and JavaScript.", "Used SQL and Linux."]
-  - dates: Jan to Jun 2025
-    place: NIC, Chennai
-    role: Data Science and ML Intern
-    points: ["Worked on Smartalk, an AI customer support platform using retrieval-augmented generation.", "Developed its vector database.", "Developed its semantic search, which finds the right documents before the language model answers."]
-  - dates: Aug to Nov 2024
-    place: IIT Madras
-    role: Data Analytics Intern, Centre for Computing Resources
+  - role: Data Science and Machine Learning Intern
+    place: National Informatics Centre (NIC), Chennai
+    dates: Jan to Jun 2025
     points:
-      - Installed and configured Fluentd, Prometheus and Grafana for monitoring and visualisation.
-      - Analysed LDAP logs with Python and SQL to find anomalies.
-      - Internship certified by Prof. G. Phanikumar.
+      - Contributed to the development of Smartalk, an AI-powered customer support platform leveraging Retrieval-Augmented Generation (RAG).
+      - Developed vector database components to facilitate efficient document representation, storage, indexing and retrieval.
+      - Implemented semantic search mechanisms to retrieve contextually relevant documents based on semantic similarity.
+      - Contributed to retrieval workflows that provided relevant document context to Large Language Models (LLMs) for knowledge-grounded question answering.
+  - role: Data Analytics Intern
+    place: Centre for Computing Resources, Indian Institute of Technology Madras
+    dates: Aug to Nov 2024
+    points:
+      - Installed and configured Fluentd, Prometheus and Grafana to establish log collection, infrastructure monitoring and visualisation workflows.
+      - Analysed LDAP logs using Python and SQL to identify anomalous access patterns and irregularities in system activity.
+      - Applied log analytics and monitoring tools to support infrastructure observability and system performance analysis.
+    note: Internship certified by Prof. G. Phanikumar, IIT Madras.
 
 education:
   - [Since Sep 2026, MSc Autonomous Systems, "Hochschule Bonn-Rhein-Sieg, Sankt Augustin", ""]
