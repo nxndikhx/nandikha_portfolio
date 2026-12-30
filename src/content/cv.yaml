@@ -35,10 +35,14 @@ projects:
       - Moved from brute-force search to HNSW, making retrieval fast enough for live conversations.
 
 work:
-  - dates: Feb to Apr 2026
-    place: Tata Consultancy Services
-    role: Assistant Systems Engineer, Trainee (Grade Y)
-    points: ["Developed software and web applications with Java and Spring Boot.", "Worked on web pages with HTML, CSS and JavaScript.", "Used SQL and Linux."]
+  - role: Assistant Systems Engineer – Trainee (Grade Y)
+    place: Tata Consultancy Services (TCS)
+    dates: Feb to Apr 2026
+    points:
+      - Applied Java programming and object-oriented design principles to develop modular code and solve programming problems.
+      - Explored backend development concepts, including RESTful API architecture, HTTP protocols, request-response mechanisms and client-server communication.
+      - Built interactive web interfaces using HTML, CSS and JavaScript, applying core frontend development and web design principles.
+      - Utilised SQL for relational database querying and Linux command-line utilities for file management, process execution and debugging.
   - role: Data Science and Machine Learning Intern
     place: National Informatics Centre (NIC), Chennai
     dates: Jan to Jun 2025
