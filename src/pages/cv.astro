@@ -14,6 +14,7 @@ const d: any = load(fs.readFileSync('src/content/cv.yaml', 'utf8'));
 <section><h2>Work experience</h2><div>{d.work.map((w: any) => <article><h3>{w.role}</h3><p class="m">{w.place}<span>{w.dates}</span></p><ul>{w.points.map((t: string) => <li>{t}</li>)}</ul></article>)}</div></section>
 <section><h2>Projects</h2><div>{d.projects.map((p: any) => <article><h3>{p.title}</h3><p class="m">{p.tag}<span>{p.dates}</span></p><ul>{p.points.map((t: string) => <li>{t}</li>)}{p.results && <li>Results: {p.results.map(([a, b]: string[]) => `${a} ${b}`).join(', ')}.</li>}</ul>{p.link && <p><a href={p.link[1]}>{p.link[0]}</a></p>}</article>)}</div></section>
 <section><h2>Skills</h2><div>{d.skills.map((g: any) => <p class="s"><b>{g.group}</b> {g.items.map(([n, u]: string[]) => (g.group === 'Spoken' ? `${n} (${u === 'Mother tongue' ? 'mother tongue' : u})` : n)).join(', ')}</p>)}</div></section>
+<section><h2>Certifications</h2><div>{d.certifications.map(([when, what, where, grade]: string[]) => <article class="e"><h3>{what}</h3><p class="m">{where}{grade && `, ${grade}`}<span>{when}</span></p></article>)}</div></section>
 <section><h2>Publication</h2><div><article><h3><a href={d.publication.url}>{d.publication.title}</a></h3><p>{d.publication.authors} {d.publication.where}.</p></article></div></section>
 <section><h2>Leadership</h2><div>{d.leadership.map((l: any) => <article><h3>{l.org}</h3>{l.roles.map(([r, t]: string[]) => <p class="m">{r}<span>{t}</span></p>)}<p>{l.text}</p></article>)}</div></section>
 </body></html>
