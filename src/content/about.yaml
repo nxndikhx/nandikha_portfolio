@@ -9,7 +9,7 @@ story:
       - I’m Nandikha. I went to school in Chennai and stayed in the city for my first degree, a B.Tech in Computer Science and Engineering at [[SRM in Vadapalani|SRM Institute of Science & Technology, 2021 to 2025. I finished with a grade of 8.63.]].
   - place: Teaching machines
     text:
-      - I like machine learning most when it has to deal with the real world. My thesis was a [[parking system|It finds the car with YOLOv11v2, reads the licence plate with OCR, and allocates a slot with quantum reinforcement learning. The patent has been published.]] that sees a car arrive, reads its plate and picks a slot for it.
+      - I like machine learning most when it has to deal with the real world. My thesis was a [[parking system|It finds the car with YOLOv11, reads the licence plate with OCR, and allocates a slot with quantum reinforcement learning. The patent has been filed.]] that sees a car arrive, reads its plate and picks a slot for it.
       - Before that, I worked on [[IVF treatment|A research prototype that uses reinforcement learning to personalise dosage schedules, tested on simulated patients.]], where the hard part is that every patient is different.
   - place: Writing by night
     text:

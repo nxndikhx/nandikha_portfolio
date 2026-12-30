@@ -3,7 +3,7 @@ intro: Master’s student in Autonomous Systems, with internships in applied ML 
 facts:
   - [Studying, MSc Autonomous Systems]
   - [Based in, "Sankt Augustin, Germany"]
-  - [Patent, Published]
+  - [Patent, Filed]
   - [Looking for, "an internship, a student job and a thesis topic after summer semester 2027, with the thesis planned for the winter semester."]
 
 projects:
@@ -11,9 +11,9 @@ projects:
     short: Smart parking
     dates: Jan to May 2025
     title: Smart parking with computer vision and quantum RL
-    tag: B.Tech thesis, patent published
+    tag: B.Tech thesis, patent filed
     points:
-      - A computer vision pipeline finds the vehicle with YOLOv11v2, then reads its licence plate with optical character recognition.
+      - A computer vision pipeline finds the vehicle with YOLOv11, then reads its licence plate with optical character recognition.
       - Quantum reinforcement learning chooses which slot each car should take.
       - The prototype shows how hybrid quantum and classical AI could run smart infrastructure.
     results:
@@ -37,11 +37,11 @@ projects:
     short: Smartalk
     dates: Jan to Jun 2025
     title: An AI customer support platform built on retrieval-augmented generation
-    tag: Built at NIC, Chennai
+    tag: Internship project at NIC, Chennai
     points:
       - Answers support questions by finding the right documents first, then passing them to a large language model.
-      - I designed the semantic retrieval pipeline, with HNSW indexing and cosine similarity.
-      - I connected the language model to live vector database search.
+      - I designed the semantic retrieval pipeline, with Sentence-BERT embeddings, HNSW indexing and cosine similarity.
+      - Moved from brute-force search to HNSW, making retrieval fast enough for live conversations.
 
 work:
   - dates: Feb to Apr 2026
@@ -51,7 +51,7 @@ work:
   - dates: Jan to Jun 2025
     place: NIC, Chennai
     role: Data Science and ML Intern
-    points: ["Built Smartalk, an AI customer support platform using retrieval-augmented generation and vector databases."]
+    points: ["Developed the vector database and semantic search for Smartalk, an AI customer support platform using retrieval-augmented generation."]
   - dates: Aug to Nov 2024
     place: IIT Madras
     role: Data Analytics Intern, Centre for Computing Resources
@@ -92,7 +92,7 @@ skills:
   - group: Machine learning
     items: [[PyTorch, ""], [TensorFlow, ""], [Keras, ""], [scikit-learn, ""], [pandas, Taught it at SRM], [NumPy, Taught it at SRM], [Matplotlib, ""], [YOLO, Smart parking], ["OCR (Tesseract, Pillow)", Smart parking], [Quantum algorithms, Smart parking]]
   - group: Data and search
-    items: [[MySQL, ""], [PostgreSQL, ""], [Milvus, ""], [Pinecone, ""], [LDAP, IIT Madras log analysis]]
+    items: [[MySQL, ""], [PostgreSQL, ""], [Qdrant, ""], [Milvus, ""], [Pinecone, ""], [LDAP, IIT Madras log analysis]]
   - group: Building and running
     items: [[Spring Boot, Tata Consultancy Services], [Docker, ""], [Git, ""], [GitHub, ""], [GitLab, ""], [Linux, ""], [Fluentd, IIT Madras monitoring], [Prometheus, IIT Madras monitoring], [Grafana, IIT Madras monitoring], [Elastic, ""], [Kibana, ""]]
   - group: Spoken
