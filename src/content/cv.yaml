@@ -39,11 +39,11 @@ work:
   - dates: Feb to Apr 2026
     place: Tata Consultancy Services
     role: Assistant Systems Engineer, Trainee (Grade Y)
-    points: ["Software and web application development with Java and Spring Boot."]
+    points: ["Developed software and web applications with Java and Spring Boot.", "Worked on web pages with HTML, CSS and JavaScript.", "Used SQL and Linux."]
   - dates: Jan to Jun 2025
     place: NIC, Chennai
     role: Data Science and ML Intern
-    points: ["Developed the vector database and semantic search for Smartalk, an AI customer support platform using retrieval-augmented generation."]
+    points: ["Worked on Smartalk, an AI customer support platform using retrieval-augmented generation.", "Developed its vector database.", "Developed its semantic search, which finds the right documents before the language model answers."]
   - dates: Aug to Nov 2024
     place: IIT Madras
     role: Data Analytics Intern, Centre for Computing Resources
