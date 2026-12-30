@@ -55,7 +55,7 @@ const taken = [0, 1, 3, 4, 7, 8, 9, 10, 12, 13];
             <svg viewBox="0 0 640 470" role="group" aria-label="Diagram of the reinforcement learning loop">
               <path class="route" d="M320 70A165 165 0 1 1 319 70" fill="none" stroke="#000" stroke-width="7" stroke-dasharray="16 10" />
               {[[320, 70], [485, 235], [320, 400], [155, 235]].map(([x, y]) => <rect x={x - 87} y={y - 37} width="174" height="74" fill="#fff" />)}
-              {[[320, 70, 'Patient', 'Biomarkers such as AMH, BMI, age and hormone levels describe the patient.'], [485, 235, 'Policy', 'A Q-learning agent decides what to do next from what it knows about the patient.'], [320, 400, 'Dosage', 'The policy proposes a personalised dosage schedule.'], [155, 235, 'Outcome', 'A simulated cycle gives a chance of success, which trains the policy again.']].map(([x, y, t, n]: any) => (
+              {[[320, 70, 'Patient', 'Biomarkers such as age, AMH, FSH and LH describe the patient.'], [485, 235, 'Policy', 'A Q-learning agent learns which action to choose next.'], [320, 400, 'Protocol', 'The action stands for a treatment protocol.'], [155, 235, 'Outcome', 'A simplified reward updates the agent, and the loop starts again.']].map(([x, y, t, n]: any) => (
                 <g class="hot" tabindex="0" data-note={n}><rect x={x - 84} y={y - 34} width="168" height="68" fill="#fff" stroke="#000" stroke-width="7" /><text x={x} y={y + 10} text-anchor="middle">{t}</text></g>
               ))}
             </svg>

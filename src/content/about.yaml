@@ -10,7 +10,7 @@ story:
   - place: Teaching machines
     text:
       - I like machine learning most when it has to deal with the real world. My thesis was a [[parking system|It finds the car with YOLOv11, reads the licence plate with OCR, and allocates a slot with quantum reinforcement learning. The patent has been filed.]] that sees a car arrive, reads its plate and picks a slot for it.
-      - Before that, I worked on [[IVF treatment|A research prototype that uses reinforcement learning to personalise dosage schedules, tested on simulated patients.]], where the hard part is that every patient is different.
+      - Before that, I worked on [[IVF treatment|A research prototype that explores reinforcement learning for personalising treatment.]], where the hard part is that every patient is different.
   - place: Writing by night
     text:
       - The other half of my time at university went into words. I led content for the [[Association of Computer Science Engineers club|Head of Content, 2024 to 2025, after a year as Joint Head of Creative Content.]] and for [[SRM Vadapalani Model United Nations|USG of Content, 2024 to 2025, after a year as Co-USG.]]. I also taught [[Python and C|A month-long data science course in 2024, and C programming for juniors in 2022.]] to other students.

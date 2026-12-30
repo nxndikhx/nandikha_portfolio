@@ -22,9 +22,8 @@ projects:
     title: Data-driven optimisation of IVF treatment protocols, a machine learning approach
     tag: "Research prototype, patent application published, 2024"
     points:
-      - A reinforcement learning framework, using Q-learning, that personalises IVF treatment protocols.
-      - The models use patient biomarkers such as AMH, BMI, age and hormone levels to plan dosage schedules and predict the chance of a successful cycle.
-      - In simulated patient cohorts, it predicted cycle success more accurately than baseline machine learning models.
+      - A prototype that explores Q-learning, a reinforcement learning method, for personalising IVF treatment protocols.
+      - Cleaned and prepared clinical datasets with biomarkers such as age, AMH, FSH and LH, using pandas and scikit-learn.
     link: [Code on GitHub, "https://github.com/nxndikhx/Data-Driven-Optimization-of-IVF-Treatment-Protocols-A-Machine-Learning-Approach"]
   - id: smartalk
     dates: Jan to Jun 2025
