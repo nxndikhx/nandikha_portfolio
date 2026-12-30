@@ -86,14 +86,14 @@ leadership:
 # "used" appears when someone points at the skill. Leave it empty if there is nothing to say.
 skills:
   - group: Languages
-    items: [[Python, "IIT Madras log analysis, and teaching"], [Java, Tata Consultancy Services], [C, Tutored juniors in it], [C++, ""], [SQL, IIT Madras log analysis]]
+    items: [[Python, "IIT Madras log analysis, and teaching"], [Java, Tata Consultancy Services], [C, Tutored juniors in it], [C++, ""], [SQL, IIT Madras log analysis], [JavaScript, Tata Consultancy Services], [HTML, TCS], [CSS, TCS]]
   - group: Robotics
     items: [[ROS 2 (coursework), ""]]
   - group: Machine learning
-    items: [[PyTorch, ""], [TensorFlow, ""], [Keras, ""], [scikit-learn, ""], [pandas, Taught it at SRM], [NumPy, Taught it at SRM], [Matplotlib, ""], [YOLO, Smart parking], ["OCR (Tesseract, Pillow)", Smart parking], [Quantum algorithms, Smart parking]]
+    items: [[PyTorch, ""], [TensorFlow, ""], [Keras, ""], [scikit-learn, ""], [pandas, Taught it at SRM], [NumPy, Taught it at SRM], [Matplotlib, ""], [YOLO, Smart parking], ["OCR (Tesseract, Pillow)", Smart parking], [Quantum algorithms, Smart parking], [Reinforcement learning, Smart parking and IVF], [RAG, Smartalk], [Sentence-BERT, Smartalk]]
   - group: Data and search
-    items: [[MySQL, ""], [PostgreSQL, ""], [Qdrant, ""], [Milvus, ""], [Pinecone, ""], [LDAP, IIT Madras log analysis]]
+    items: [[MySQL, ""], [PostgreSQL, ""], [Qdrant, ""], [Milvus, ""], [Pinecone, ""], [LDAP, IIT Madras log analysis], [Semantic search (HNSW), Smartalk]]
   - group: Building and running
-    items: [[Spring Boot, Tata Consultancy Services], [Docker, ""], [Git, ""], [GitHub, ""], [GitLab, ""], [Linux, ""], [Fluentd, IIT Madras monitoring], [Prometheus, IIT Madras monitoring], [Grafana, IIT Madras monitoring], [Elastic, ""], [Kibana, ""]]
+    items: [[Spring Boot, Tata Consultancy Services], [Docker, ""], [Git, ""], [GitHub, ""], [GitLab, ""], [Linux, ""], [Fluentd, IIT Madras monitoring], [Prometheus, IIT Madras monitoring], [Grafana, IIT Madras monitoring], [Elastic, ""], [Kibana, ""], [Jupyter, IVF treatment]]
   - group: Spoken
     items: [[Tamil, Mother tongue], [English, C1 to C2], [German, A1]]
